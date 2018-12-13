@@ -15,13 +15,14 @@ __Transform__:
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
-    - Enriquecer os dados relacionados a data e idade.
+    - Enriquecer os dados relacionados a data e idade;
+    - Enriquecer os dados relacionados a coordenadas.
 
 __Load__:
   - Indexar dados tratados do SIM em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/) localizado em infraestrutura do [PCDaS](https://bigdata.icict.fiocruz.br/) no Laboratório Nacional de Computação Científica ([LNCC](http://www.lncc.br));
   - Coletar log de indexação.
 
-A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
+A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). Este processo ETL é reexecutado para cada ano selecionado disponível no servidor [FTP do DATASUS](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/). Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
 
 <h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
 
