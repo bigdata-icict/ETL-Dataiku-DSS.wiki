@@ -335,7 +335,7 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 ###### O dicionário de variáveis do conjunto de dados resultante de todo o tratamento realizado está disponível na [PCDaS](https://bigdata.icict.fiocruz.br/): 
 
-[Dicionário de variáveis - SIM](https://bigdata.icict.fiocruz.br/sites/bigdata.icict.fiocruz.br/files//SIM-DicionarioVariaveis.pdf)
+[Dicionário de variáveis - SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/dict_SIM.csv)
 
 ---
 ### Dashboards Kibana:
