@@ -213,17 +213,28 @@ Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas
 Coluna | Valores aceitos | Valores inválidos são substituídos por
 ------------ | ------------- | -------------
 TIPOBITO | [1,2] | [9]
-SEXO | [0,1,2] | [0]
+SEXO | [0,1,2,'M','F'] | [0]
 RACACOR | [1,2,3,4,5] | [9]
 ESTCIV | [1,2,3,4,9] | [9]
 ESC | [1,2,3,4,5,9] | [9]
-LOCOCOR | [1,2,3,4,9] | [9]
+ESCMAE | [1,2,3,4,5,9] | [9]
+LOCOCOR | [1,2,3,4,5,9] | [9]
+CIRCOBITO | [1,2,3,4,9] | [9]
+GESTACAO | [1,2,3,4,5,6,9] | [9]
+IDADEMAE | números inteiros | []
+NATURAL | números inteiros | []
+OCUP | números inteiros | []
+OCUPMAE | números inteiros | []
+PESO | números inteiros | []
+QTDFILVIVO | números inteiros | []
+QTDFILMORT | números inteiros | []
 
 #### 2: Decodificando e enriquecendo os dados:
 
 Coluna | Códigos | Coluna resultante
 ------------ | ------------- | -------------
 TIPOBITO | {1:'óbito fetal', 2:'óbito não fetal'} | def_tipo_obito
+SEXO | {'M':1, 'F':2} | SEXO
 SEXO | {0:"Ignorado",1:"Masculino", 2:"Feminino"} | def_sexo
 RACACOR | {1:"Branca",2:"Preta",3:"Amarela",4:"Parda",5:"Indígena", 9:"Ignorado"} | def_raca_cor
 ESTCIV | {1:"Solteiro", 2:"Casado", 3:"Viúvo",4:"Separado Judic./Divorciado",9:"Ignorado"} | def_est_civil
@@ -281,10 +292,10 @@ Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
 CAUSABAS | Truncar para um máximo de 3 caracteres | CAUSABAS_tmp_1
 CAUSABAS | Truncar para um máximo de 4 caracteres | CAUSABAS_tmp_2
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_capitulos' e extração da coluna 'descricao_breve' | ["causabas_capitulo"]
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_grupos' e extração da coluna 'descricao_breve' | ["causabas_grupo"]
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'CAT' em 'cid10_categorias' e extração da coluna 'DESCRABREV' | ["causabas_categoria"]
-CAUSABAS_tmp_2 | Fazer junção ("left join") com base na coluna 'SUBCAT' em 'cid10_subcategorias' e extração da coluna 'DESCRABREV' | ["causabas_subcategoria"]
+CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_capitulos' e extração da coluna 'descricao_breve' | causabas_capitulo
+CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_grupos' e extração da coluna 'descricao_breve' | causabas_grupo
+CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'CAT' em 'cid10_categorias' e extração da coluna 'DESCRABREV' | causabas_categoria
+CAUSABAS_tmp_2 | Fazer junção ("left join") com base na coluna 'SUBCAT' em 'cid10_subcategorias' e extração da coluna 'DESCRABREV' | causabas_subcategoria
 CAUSABAS_tmp_1 e CAUSABAS_tmp_2 | Remoção de colunas | []
 
 #### 6: Enriquecendo os dados relacionados a data e idade:
