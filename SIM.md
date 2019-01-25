@@ -52,7 +52,7 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 
 ######   Função para fazer download de arquivos .dbc do SIM a partir do FTP do Datasus:
 ```r
-download.dbc.sim <- function(ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/",
+download.dbc <- function(ftp_path,
                          dest_files_path = getwd(),
                          estados = NULL, anos = NULL){
   require(RCurl)
@@ -95,7 +95,7 @@ library(dplyr)
 #===========================================
 
 #Caminho para função "download.dbc.sim"
-path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/SIM/download.dbc.sim.r"
+path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/download.dbc.r"
 
 #Caminho FTP Datasus
 ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/"
@@ -112,7 +112,7 @@ anos = 2000:2014 #exemplo
 #==================================
 
 #Carrega função "download.dbc.sim"
-if(!exists("download.dbc.sim.r", mode="function")) source(path.script)
+if(!exists("download.dbc.sim", mode="function")) source(path.script)
 
 # Computa retorno da receita: nome dos arquivos .dbc baixados
 datasus_files_list <- download.dbc.sim(ftp_path = ftp_path,
