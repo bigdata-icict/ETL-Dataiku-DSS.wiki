@@ -11,7 +11,7 @@ __Extract__:
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
     - Eliminar valores inválidos;
-    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SINASC](hhttps://bigdata.icict.fiocruz.br/sites/bigdata.icict.fiocruz.br/files//SINASC-DicionarioVariaveis.pdf);
+    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SINASC](https://bigdata.icict.fiocruz.br/sites/bigdata.icict.fiocruz.br/files//SINASC-DicionarioVariaveis.pdf);
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
@@ -203,7 +203,7 @@ dkuWriteDataset(df_from_DBC, "DORES",schema = TRUE)
 
 A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
 
-[prepare_DORES.json](https://github.com/RebeccaSalles/ETL-Dataiku-DSS/blob/master/SIM/prepare_DORES.json) e [prepare_DORES.shaker](https://github.com/RebeccaSalles/ETL-Dataiku-DSS/blob/master/SIM/prepare_DORES.shaker)
+[prepare_DNRES.json](https://github.com/RebeccaSalles/ETL-Dataiku-DSS/blob/master/SINASC/prepare_DNRES.json) e [prepare_DNRES.shaker](https://github.com/RebeccaSalles/ETL-Dataiku-DSS/blob/master/SINASC/prepare_DNRES.shaker)
 
 Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas com nomes em maiúsculo representam dados originais advindos do DATASUS e colunas com nomes em minúsculo representam dados resultantes de tratamento:
 
@@ -315,7 +315,7 @@ data_nasc e data_obito | Computar diferença entre datas (em ano) | idade_obito_
   <img width="400" src="https://github.com/RebeccaSalles/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_load.png">
 </p></a>
 
-#### 1: Indexando dados tratados do SIM em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/);
+#### 1: Indexando dados tratados do SINASC em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/);
 
 Uma vez finalizada a trasformação/preparação dos dados, estes são indexados em um servidor de banco de dados NoSQL [Elasticsearch](https://www.elastic.co/) localizado em infraestrutura do [PCDaS](https://bigdata.icict.fiocruz.br/) no [LNCC](http://www.lncc.br).
 
@@ -331,15 +331,15 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 </p></a>
 
 ---
-###  Dicionário de variáveis - SIM:
+###  Dicionário de variáveis - SINASC:
 
 ###### O dicionário de variáveis do conjunto de dados resultante de todo o tratamento realizado está disponível na [PCDaS](https://bigdata.icict.fiocruz.br/): 
 
-[Dicionário de variáveis - SIM](https://bigdata.icict.fiocruz.br/sites/bigdata.icict.fiocruz.br/files//SIM-DicionarioVariaveis.pdf)
+[Dicionário de variáveis - SINASC](https://bigdata.icict.fiocruz.br/sites/bigdata.icict.fiocruz.br/files//SINASC-DicionarioVariaveis.pdf)
 
 ---
 ### Dashboards Kibana:
 
-Os dados SIM indexados no [Elasticsearch](https://www.elastic.co/) possibilitam o desenvovimento de dashboards [Kibana](https://www.elastic.co/products/kibana) para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização no [PCDaS](https://bigdata.icict.fiocruz.br/)):
+Os dados SINASC indexados no [Elasticsearch](https://www.elastic.co/) possibilitam o desenvovimento de dashboards [Kibana](https://www.elastic.co/products/kibana) para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização no [PCDaS](https://bigdata.icict.fiocruz.br/)):
 
-[Galeria Visual - SIM](https://bigdata.icict.fiocruz.br/galeria-visual-sim)
+[Galeria Visual - SINASC](https://bigdata.icict.fiocruz.br/galeria-visual-sinasc)
