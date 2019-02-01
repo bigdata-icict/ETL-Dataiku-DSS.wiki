@@ -292,18 +292,9 @@ CODANOMAL_tmp_1 e CODANOMAL_tmp_2 | Remoção de colunas | []
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
-DTOBITO | Converter para tipo data | data_obito
-data_obito | Extrair ano (se 1996 <= ano <= 2016) | ano_obito
-data_obito | Extrair dia da semana | dia_semana_obito
 DTNASC | Converter para tipo data | data_nasc
 data_nasc | Extrair ano (se ano < ano_obito e se (ano_obito - ano) <= 150) | ano_nasc
 data_nasc | Extrair dia da semana | dia_semana_nasc
-IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<4,0,if(IDADE_1>=4 && IDADE_1<=5,(IDADE_1-4)*100+IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_anos
-IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<3,0,if(IDADE_1==3,IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_meses
-IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<2,0,if(IDADE_1==2,IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_dias
-IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<1,0,if(IDADE_1==1,IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_horas
-IDADE | Executar a fórmula (```if(IDADE_1>0,null,if(IDADE_1==0,IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_mins
-data_nasc e data_obito | Computar diferença entre datas (em ano) | idade_obito_calculado
 
 #### 7: Enriquecendo os dados relacionados a coordenadas:
 
