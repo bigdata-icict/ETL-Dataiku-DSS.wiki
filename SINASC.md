@@ -11,7 +11,7 @@ __Extract__:
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
     - Eliminar valores inválidos;
-    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SINASC](https://bigdata.icict.fiocruz.br/sites/bigdata.icict.fiocruz.br/files//SINASC-DicionarioVariaveis.pdf);
+    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SINASC](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/dict_SINASC.csv);
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
@@ -335,7 +335,7 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 ###### O dicionário de variáveis do conjunto de dados resultante de todo o tratamento realizado está disponível na [PCDaS](https://bigdata.icict.fiocruz.br/): 
 
-[Dicionário de variáveis - SINASC](https://bigdata.icict.fiocruz.br/sites/bigdata.icict.fiocruz.br/files//SINASC-DicionarioVariaveis.pdf)
+[Dicionário de variáveis - SINASC](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/dict_SINASC.csv)
 
 ---
 ### Dashboards Kibana:
