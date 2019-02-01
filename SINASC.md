@@ -324,7 +324,7 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 #####  Código Python:
 
-######   O código utilizado para indexação está disponível em formato Jupyter Notebook: [Notebook Python](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/SIM_Elasticsearch.ipynb)
+######   O código utilizado para indexação está disponível em formato Jupyter Notebook: [Notebook Python](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/SINASC_Elasticsearch.ipynb)
 
 #####  Retorno - log de indexação (exemplo):
 
