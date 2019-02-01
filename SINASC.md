@@ -107,8 +107,8 @@ path.data = "path_dbc_files"
 
 #============[OPCIONAL]============
 #filtros de estado e/ou anos
-estados = c("RJ") #exemplo
-anos = 2000:2014 #exemplo
+estados = NULL #outro exemplo: c("RJ")
+anos = 2016 #outro exemplo: 2000:2014
 #==================================
 
 #Carrega função "download.dbc"
@@ -184,7 +184,7 @@ df_from_DBC <- load.dbc(datasus_files_list)
 
 #============[INTERAÇÂO DSS]============ -> Alternativa: salvar data.frame em arquivo .csv
 # Retornando resultados para dataset do DSS
-dkuWriteDataset(df_from_DBC, "DORES",schema = TRUE)
+dkuWriteDataset(df_from_DBC, "DNRES",schema = TRUE)
 #===========================================
 ```
 #####  Retorno (exemplo):
