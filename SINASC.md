@@ -127,9 +127,9 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_datasus.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_datasus.png">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_datasus.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_datasus.png">
 </p></a>
 
 #### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
@@ -189,9 +189,9 @@ dkuWriteDataset(df_from_DBC, "DNRES",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES.png">
 <p align="center">
-  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES.png">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES.png">
 </p></a>
 
 ---
@@ -305,9 +305,9 @@ nasc_LATITUDE e nasc_LONGITUDE | Concatenar coordenadas | nasc_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES_preparados.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES_preparados.png">
 <p align="center">
-  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES_preparados.png">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES_preparados.png">
 </p></a>
 
 ---
