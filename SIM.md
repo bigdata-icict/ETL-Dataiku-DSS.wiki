@@ -11,7 +11,7 @@ __Extract__:
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
     - Eliminar valores inválidos;
-    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/dict_SIM.csv);
+    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/dict_SIM.csv);
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
@@ -26,9 +26,9 @@ A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramen
 
 <h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_divided.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_divided.png">
 <p align="center">
-  <img width="700" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_divided.png">
+  <img width="700" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_divided.png">
 </p></a>
 
 Detalhes de código/dados da implementação do fluxo ETL são apresentados a seguir.
@@ -38,7 +38,7 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 
 <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_extract.png">
 <p align="center">
-  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_extract.png">
+  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract.png">
 </p></a>
 
 #### 1: Acessando o servidor [FTP do Datasus](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/) e baixando os arquivos com extensão .dbc contendo os dados do SIM para cada estado e para cada ano disponível/desejado;
@@ -359,7 +359,7 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 ###### O dicionário de variáveis do conjunto de dados resultante de todo o tratamento realizado está disponível na [PCDaS](https://bigdata.icict.fiocruz.br/): 
 
-[Dicionário de variáveis - SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/dict_SIM.csv)
+[Dicionário de variáveis - SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/dict_SIM.csv)
 
 ---
 ### Dashboards Kibana:
