@@ -15,7 +15,8 @@ __Transform__:
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
-    - Enriquecer os dados relacionados a data e idade.
+    - Enriquecer os dados relacionados a data e idade;
+    - Enriquecer os dados relacionados a coordenadas.
 
 __Load__:
   - Indexar dados tratados do SINASC em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/) localizado em infraestrutura do [PCDaS](https://bigdata.icict.fiocruz.br/) no Laboratório Nacional de Computação Científica ([LNCC](http://www.lncc.br));
@@ -213,17 +214,28 @@ Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas
 Coluna | Valores aceitos | Valores inválidos são substituídos por
 ------------ | ------------- | -------------
 TIPOBITO | [1,2] | [9]
-SEXO | [0,1,2] | [0]
+SEXO | [0,1,2,'M','F'] | [0]
 RACACOR | [1,2,3,4,5] | [9]
 ESTCIV | [1,2,3,4,9] | [9]
 ESC | [1,2,3,4,5,9] | [9]
-LOCOCOR | [1,2,3,4,9] | [9]
+ESCMAE | [1,2,3,4,5,9] | [9]
+LOCOCOR | [1,2,3,4,5,9] | [9]
+CIRCOBITO | [1,2,3,4,9] | [9]
+GESTACAO | [1,2,3,4,5,6,9] | [9]
+IDADEMAE | números inteiros | []
+NATURAL | números inteiros | []
+OCUP | números inteiros | []
+OCUPMAE | números inteiros | []
+PESO | números inteiros | []
+QTDFILVIVO | números inteiros | []
+QTDFILMORT | números inteiros | []
 
 #### 2: Decodificando e enriquecendo os dados:
 
 Coluna | Códigos | Coluna resultante
 ------------ | ------------- | -------------
 TIPOBITO | {1:'óbito fetal', 2:'óbito não fetal'} | def_tipo_obito
+SEXO | {'M':1, 'F':2} | SEXO
 SEXO | {0:"Ignorado",1:"Masculino", 2:"Feminino"} | def_sexo
 RACACOR | {1:"Branca",2:"Preta",3:"Amarela",4:"Parda",5:"Indígena", 9:"Ignorado"} | def_raca_cor
 ESTCIV | {1:"Solteiro", 2:"Casado", 3:"Viúvo",4:"Separado Judic./Divorciado",9:"Ignorado"} | def_est_civil
@@ -281,24 +293,35 @@ Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
 CAUSABAS | Truncar para um máximo de 3 caracteres | CAUSABAS_tmp_1
 CAUSABAS | Truncar para um máximo de 4 caracteres | CAUSABAS_tmp_2
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_capitulos' e extração da coluna 'descricao_breve' | ["causabas_capitulo"]
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_grupos' e extração da coluna 'descricao_breve' | ["causabas_grupo"]
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'CAT' em 'cid10_categorias' e extração da coluna 'DESCRABREV' | ["causabas_categoria"]
-CAUSABAS_tmp_2 | Fazer junção ("left join") com base na coluna 'SUBCAT' em 'cid10_subcategorias' e extração da coluna 'DESCRABREV' | ["causabas_subcategoria"]
+CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_capitulos' e extração da coluna 'descricao_breve' | causabas_capitulo
+CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_grupos' e extração da coluna 'descricao_breve' | causabas_grupo
+CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'CAT' em 'cid10_categorias' e extração da coluna 'DESCRABREV' | causabas_categoria
+CAUSABAS_tmp_2 | Fazer junção ("left join") com base na coluna 'SUBCAT' em 'cid10_subcategorias' e extração da coluna 'DESCRABREV' | causabas_subcategoria
 CAUSABAS_tmp_1 e CAUSABAS_tmp_2 | Remoção de colunas | []
 
 #### 6: Enriquecendo os dados relacionados a data e idade:
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
-DTNASC | Converter para tipo data | data_nasc
-data_nasc | Extrair ano | ano_nasc
-data_nasc | Extrair dia da semana | dia_semana_nasc
 DTOBITO | Converter para tipo data | data_obito
-data_obito | Extrair ano | ano_obito
+data_obito | Extrair ano (se 1996 <= ano <= 2016) | ano_obito
 data_obito | Extrair dia da semana | dia_semana_obito
-IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<4,0,if(IDADE_1>=4 && IDADE_1<=5,(IDADE_1-4)*100+IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito
+DTNASC | Converter para tipo data | data_nasc
+data_nasc | Extrair ano (se ano < ano_obito e se (ano_obito - ano) <= 150) | ano_nasc
+data_nasc | Extrair dia da semana | dia_semana_nasc
+IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<4,0,if(IDADE_1>=4 && IDADE_1<=5,(IDADE_1-4)*100+IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_anos
+IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<3,0,if(IDADE_1==3,IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_meses
+IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<2,0,if(IDADE_1==2,IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_dias
+IDADE | Executar a fórmula (```if(IDADE_1>=0 && IDADE_1<1,0,if(IDADE_1==1,IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_horas
+IDADE | Executar a fórmula (```if(IDADE_1>0,null,if(IDADE_1==0,IDADE_2,null)```) onde ```IDADE_1``` equivale ao primeiro dígito da coluna IDADE e ```IDADE_2``` equivale ao restante dos dígitos da coluna | idade_obito_mins
 data_nasc e data_obito | Computar diferença entre datas (em ano) | idade_obito_calculado
+
+#### 7: Enriquecendo os dados relacionados a coordenadas:
+
+Coluna base | Operação | Coluna resultante
+------------ | ------------- | -------------
+res_LATITUDE e res_LONGITUDE | Concatenar coordenadas | res_coordenadas
+ocor_LATITUDE e ocor_LONGITUDE | Concatenar coordenadas | ocor_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
