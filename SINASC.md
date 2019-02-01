@@ -213,20 +213,19 @@ Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas
 
 Coluna | Valores aceitos | Valores inválidos são substituídos por
 ------------ | ------------- | -------------
-TIPOBITO | [1,2] | [9]
+PARTO | [1,2,9] | [9]
 SEXO | [0,1,2,'M','F'] | [0]
 RACACOR | [1,2,3,4,5] | [9]
-ESTCIV | [1,2,3,4,9] | [9]
-ESC | [1,2,3,4,5,9] | [9]
+ESTCIVMAE | [1,2,3,4,5,9] | [9]
 ESCMAE | [1,2,3,4,5,9] | [9]
-LOCOCOR | [1,2,3,4,5,9] | [9]
-CIRCOBITO | [1,2,3,4,9] | [9]
+LOCNASC | [1,2,3,4,9] | [9]
+IDANOMAL | [1,2,9] | [9]
+GRAVIDEZ | [1,2,3,9] | [9]
 GESTACAO | [1,2,3,4,5,6,9] | [9]
-IDADEMAE | números inteiros | []
-NATURAL | números inteiros | []
-OCUP | números inteiros | []
-OCUPMAE | números inteiros | []
+CONSULTAS | [1,2,3,4,9] | [9]
 PESO | números inteiros | []
+IDADEMAE | números inteiros | []
+CODOCUPMAE | números inteiros | []
 QTDFILVIVO | números inteiros | []
 QTDFILMORT | números inteiros | []
 
