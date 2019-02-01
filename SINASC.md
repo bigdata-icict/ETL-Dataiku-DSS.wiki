@@ -267,7 +267,7 @@ O enriquecimento dos dados do SIM relacionados a UF foram baseados nos dados dis
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
 res_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["res_SIGLA_UF", "res_CODIGO_UF", "res_NOME_UF"]
-ocor_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["ocor_SIGLA_UF", "ocor_CODIGO_UF", "ocor_NOME_UF"]
+nasc_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["nasc_SIGLA_UF", "nasc_CODIGO_UF", "nasc_NOME_UF"]
 
 #### 5: Enriquecendo os dados relacionados a CID 10:
 
