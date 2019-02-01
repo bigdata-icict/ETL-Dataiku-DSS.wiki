@@ -233,27 +233,17 @@ QTDFILMORT | números inteiros | []
 
 Coluna | Códigos | Coluna resultante
 ------------ | ------------- | -------------
-TIPOBITO | {1:'óbito fetal', 2:'óbito não fetal'} | def_tipo_obito
 SEXO | {'M':1, 'F':2} | SEXO
 SEXO | {0:"Ignorado",1:"Masculino", 2:"Feminino"} | def_sexo
 RACACOR | {1:"Branca",2:"Preta",3:"Amarela",4:"Parda",5:"Indígena", 9:"Ignorado"} | def_raca_cor
-ESTCIV | {1:"Solteiro", 2:"Casado", 3:"Viúvo",4:"Separado Judic./Divorciado",9:"Ignorado"} | def_est_civil
-ESC | {1:"Nenhuma",2:"1 a 3 anos",3:"4 a 7 anos",4:"8 a 11 anos",5:"12 e mais",9:"Ignorado"} | def_escol
-LOCOCOR | {9:"Ignorado",1:"Hospital",2:"Outro Estab. Saúde", 3:"Domicílio", 4:"Via Pública", 5:"Outros"} | def_loc_ocor
+ESTCIVMAE | {1:"Solteiro", 2:"Casado", 3:"Viúvo",4:"Separado Judic./Divorciado",5:"União consensual",9:"Ignorado"} | def_est_civil
+LOCNASC | {9:"Ignorado",1:"Hospital",2:"Outro Estab. Saúde", 3:"Domicílio", 4:"Outros"} | def_loc_nasc
 ESCMAE | {1:"Nenhuma",2:"1 a 3 anos",3:"4 a 7 anos",4:"8 a 11 anos",5:"12 e mais",9:"Ignorado"} | def_escol_mae
 GRAVIDEZ | {9:'Ignorado', 1:'Única',2:'Dupla',3:'Tripla ou mais'} | def_gravidez
 GESTACAO | {1:'Menos de 22 semanas', 2:'22 a 27 semanas', 3:'28 a 31 semanas', 4:'32 a 36 semanas', 5:'37 a 41 semanas', 6:'42 semanas e mais', 9:'Ignorado'} | def_gestacao
 PARTO | {9:"Ignorado",1:"Vaginal",2:"Cesáreo"} | def_parto
-OBITOPARTO | {9:'Ignorado', 1:'Antes',2:'Durante',3:'Depois'} | def_obito_parto
-OBITOGRAV | {9:'Ignorado', 1:'Sim',2:'Não'} | def_obito_grav
-OBITOPUERP | {9:'Ignorado', 1:'Sim, até 42 dias',2:'sim, de 43 dias a 01 ano',3:'Não'} | def_obito_puerp
-ASSISTMED | {9:'Ignorado', 1:'Com assitência',2:'Sem assistência'} | def_assist_med
-EXAME | {9:'Ignorado', 1:'Sim',2:'Não'} | def_exame
-CIRURGIA | {9:'Ignorado', 1:'Sim',2:'Não'} | def_cirurgia
-NECROPSIA | {9:'Ignorado', 1:'Sim',2:'Não'} | def_necropsia
-CIRCOBITO | {9:'Ignorado', 1:'Acidente',2:'Suicídio', 3:'Homicídio',4:'Outros'} | def_circ_obito
-ACIDTRAB | {9:'Ignorado', 1:'Sim',2:'Não'} | def_acid_trab
-FONTE | {9:'Ignorado', 1:'Boletim de ocorrência',2:'Hospital',3:'Família',4:'Outra'} | def_fonte
+CONSULTAS | {9:'Ignorado', 1:'Nenhuma',2:'de 1 a 3', 3:'de 4 a 6',4:'7 e mais'} | def_consultas
+IDANOMAL | {9:'Ignorado', 1:'Sim',2:'Não'} | def_anomalia
 
 #### 3: Enriquecendo os dados relacionados a município:
 
