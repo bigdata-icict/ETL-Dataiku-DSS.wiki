@@ -280,13 +280,13 @@ O enriquecimento dos dados do SIM relacionados a CID10 foram baseados nos dados 
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
-CAUSABAS | Truncar para um máximo de 3 caracteres | CAUSABAS_tmp_1
-CAUSABAS | Truncar para um máximo de 4 caracteres | CAUSABAS_tmp_2
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_capitulos' e extração da coluna 'descricao_breve' | causabas_capitulo
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_grupos' e extração da coluna 'descricao_breve' | causabas_grupo
-CAUSABAS_tmp_1 | Fazer junção ("left join") com base na coluna 'CAT' em 'cid10_categorias' e extração da coluna 'DESCRABREV' | causabas_categoria
-CAUSABAS_tmp_2 | Fazer junção ("left join") com base na coluna 'SUBCAT' em 'cid10_subcategorias' e extração da coluna 'DESCRABREV' | causabas_subcategoria
-CAUSABAS_tmp_1 e CAUSABAS_tmp_2 | Remoção de colunas | []
+CODANOMAL | Truncar para um máximo de 3 caracteres | CODANOMAL_tmp_1
+CODANOMAL | Truncar para um máximo de 4 caracteres | CODANOMAL_tmp_2
+CODANOMAL_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_capitulos' e extração da coluna 'descricao_breve' | codanomal_capitulo
+CODANOMAL_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_grupos' e extração da coluna 'descricao_breve' | codanomal_grupo
+CODANOMAL_tmp_1 | Fazer junção ("left join") com base na coluna 'CAT' em 'cid10_categorias' e extração da coluna 'DESCRABREV' | codanomal_categoria
+CODANOMAL_tmp_2 | Fazer junção ("left join") com base na coluna 'SUBCAT' em 'cid10_subcategorias' e extração da coluna 'DESCRABREV' | codanomal_subcategoria
+CODANOMAL_tmp_1 e CODANOMAL_tmp_2 | Remoção de colunas | []
 
 #### 6: Enriquecendo os dados relacionados a data e idade:
 
