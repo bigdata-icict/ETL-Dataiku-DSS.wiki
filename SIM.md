@@ -11,7 +11,7 @@ __Extract__:
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
     - Eliminar valores inválidos;
-    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/dict_SIM.csv);
+    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/dict_SIM.csv);
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
@@ -36,16 +36,16 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 ---
 ### Fase __Extract__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_extract.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract.png">
 <p align="center">
   <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract.png">
 </p></a>
 
 #### 1: Acessando o servidor [FTP do Datasus](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/) e baixando os arquivos com extensão .dbc contendo os dados do SIM para cada estado e para cada ano disponível/desejado;
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_extract_1.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png">
 <p align="center">
-  <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_extract_1.png">
+  <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png">
 </p></a>
 
 #####  Código R:
@@ -127,16 +127,16 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/preview_datasus.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_datasus.png">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/preview_datasus.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_datasus.png">
 </p></a>
 
 #### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_extract_2.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_2.png">
 <p align="center">
-  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_extract_2.png">
+  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_2.png">
 </p></a>
 
 #####  Código R:
@@ -189,17 +189,17 @@ dkuWriteDataset(do_from_DBC, "DORES",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/preview_DORES.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES.png">
 <p align="center">
-  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/preview_DORES.png">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES.png">
 </p></a>
 
 ---
 ### Fase __Transform__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_transform.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_transform.png">
 <p align="center">
-  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_transform.png">
+  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_transform.png">
 </p></a>
 
 A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
@@ -326,17 +326,17 @@ ocor_LATITUDE e ocor_LONGITUDE | Concatenar coordenadas | ocor_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/preview_DORES_preparados.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES_preparados.png">
 <p align="center">
-  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/preview_DORES_preparados.png">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES_preparados.png">
 </p></a>
 
 ---
 ### Fase __Load__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_load.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_load.png">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/fluxoETL_default_load.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_load.png">
 </p></a>
 
 #### 1: Indexando dados tratados do SIM em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/);
@@ -349,9 +349,9 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 #####  Retorno - log de indexação (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/preview_bulk_elasticsearch.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/preview_bulk_elasticsearch.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png">
 </p></a>
 
 ---
