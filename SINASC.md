@@ -293,7 +293,7 @@ CODANOMAL_tmp_1 e CODANOMAL_tmp_2 | Remoção de colunas | []
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
 DTNASC | Converter para tipo data | data_nasc
-data_nasc | Extrair ano (se ano < ano_obito e se (ano_obito - ano) <= 150) | ano_nasc
+data_nasc | Extrair ano (se 1996 <= ano <= 2016) | ano_nasc
 data_nasc | Extrair dia da semana | dia_semana_nasc
 
 #### 7: Enriquecendo os dados relacionados a coordenadas:
@@ -301,7 +301,7 @@ data_nasc | Extrair dia da semana | dia_semana_nasc
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
 res_LATITUDE e res_LONGITUDE | Concatenar coordenadas | res_coordenadas
-ocor_LATITUDE e ocor_LONGITUDE | Concatenar coordenadas | ocor_coordenadas
+nasc_LATITUDE e nasc_LONGITUDE | Concatenar coordenadas | nasc_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
