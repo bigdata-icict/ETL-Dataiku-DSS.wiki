@@ -36,9 +36,9 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 ---
 ### Fase __Extract__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract.png ">
 <p align="center">
-  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract.png">
+  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract.png">
 </p></a>
 
 #### 1: Acessando o servidor [FTP do Datasus](ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/) e baixando os arquivos com extensão .dbc contendo os dados do SINASC para cada estado e para cada ano disponível/desejado;
@@ -134,9 +134,9 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 
 #### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_2.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract_2.png">
 <p align="center">
-  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_2.png">
+  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract_2.png">
 </p></a>
 
 #####  Código R:
