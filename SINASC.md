@@ -197,9 +197,9 @@ dkuWriteDataset(df_from_DBC, "DNRES",schema = TRUE)
 ---
 ### Fase __Transform__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_transform.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/transform.png">
 <p align="center">
-  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_transform.png">
+  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/transform.png">
 </p></a>
 
 A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
@@ -313,9 +313,9 @@ nasc_LATITUDE e nasc_LONGITUDE | Concatenar coordenadas | nasc_coordenadas
 ---
 ### Fase __Load__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_load.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/load.png">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_load.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/load.png">
 </p></a>
 
 #### 1: Indexando dados tratados do SINASC em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/);
