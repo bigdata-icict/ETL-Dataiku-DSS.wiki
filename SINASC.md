@@ -1,7 +1,7 @@
 ## Fluxo ETL: SINASC
 
 
-A documentação a seguir apresenta o processo <a href="https://pt.wikipedia.org/wiki/Extract,_transform,_load" target="_blank">ETL (extract, transform, load)</a> aplicado aos dados do Sistema de Informações sobre Nascimentos (<a href="http://www2.datasus.gov.br/DATASUS/index.php?area=060702" target="_blank">SINASC</a>) do DATASUS para indexação na [Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)](https://bigdata.icict.fiocruz.br/). O processo ETL aplicado consiste basicamente em:
+A documentação a seguir apresenta o processo <a href="https://pt.wikipedia.org/wiki/Extract,_transform,_load" target="_blank">ETL (extract, transform, load)</a> aplicado aos dados do Sistema de Informações sobre Nascimentos (<a href="http://www2.datasus.gov.br/DATASUS/index.php?area=060702" target="_blank">SINASC</a>) do DATASUS para indexação na [Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)](https://bigdata.icict.fiocruz.br/) <a href="https://bigdata.icict.fiocruz.br/" target="_blank">Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)</a>. O processo ETL aplicado consiste basicamente em:
 
 __Extract__:
   - Acessar o servidor [FTP do DATASUS](ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/) e baixar os arquivos com extensão .dbc contendo os microdados anônimos do SINASC para cada estado e para cada ano disponível/desejado;
