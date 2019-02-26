@@ -366,4 +366,4 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 Os dados SIM indexados no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> possibilitam o desenvovimento de dashboards <a href="https://www.elastic.co/products/kibana" target="_blank">Kibana</a> para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização no <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>:
 
-<a href="https://bigdata.icict.fiocruz.br/galeria-visual-sim" target="_blank">Galeria Visual - SIM</a>
+<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-mortalidade-sim/resource/a2de936d-2b5f-4d55-b458-dcd3d3305e72" target="_blank">Galeria Visual - SIM</a>
