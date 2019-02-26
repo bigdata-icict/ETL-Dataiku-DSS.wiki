@@ -14,7 +14,7 @@ __Transform__:
     - Decodificar e enriquecer os dados de acordo com <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/dict_SIM.csv" target="_blank">dicionário de dados do SIM</a>;
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
-    - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
+    - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde (<a href="https://www.cid10.com.br/" target="_blank">CID10</a>);
     - Enriquecer os dados relacionados a data e idade;
     - Enriquecer os dados relacionados a coordenadas.
 
