@@ -11,7 +11,7 @@ __Extract__:
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
     - Eliminar valores inválidos;
-    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/dict_SIM.csv);
+    - Decodificar e enriquecer os dados de acordo com <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/dict_SIM.csv" target="_blank">dicionário de dados do SIM</a>;
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
