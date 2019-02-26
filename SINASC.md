@@ -4,29 +4,29 @@
 A documentação a seguir apresenta o processo <a href="https://pt.wikipedia.org/wiki/Extract,_transform,_load" target="_blank">ETL (extract, transform, load)</a> aplicado aos dados do Sistema de Informações sobre Nascimentos (<a href="http://www2.datasus.gov.br/DATASUS/index.php?area=060702" target="_blank">SINASC</a>) do DATASUS para indexação na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)</a>. O processo ETL aplicado consiste basicamente em:
 
 __Extract__:
-  - Acessar o servidor [FTP do DATASUS](ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/) e baixar os arquivos com extensão .dbc contendo os microdados anônimos do SINASC para cada estado e para cada ano disponível/desejado;
+  - Acessar o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/" target="_blank">FTP do DATASUS</a> e baixar os arquivos com extensão .dbc contendo os microdados anônimos do SINASC para cada estado e para cada ano disponível/desejado;
   - Converter os arquivos baixados para a extensão .dbf;
   - Ler e unir os arquivos em um único conjunto de dados para posterior tratamento.
 
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
     - Eliminar valores inválidos;
-    - Decodificar e enriquecer os dados de acordo com [dicionário de dados do SINASC](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/dict_SINASC.csv);
+    - Decodificar e enriquecer os dados de acordo com <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/dict_SINASC.csv" target="_blank">dicionário de dados do SINASC</a>;
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
-    - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde ([CID10](https://www.cid10.com.br/));
+    - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde (<a href="https://www.cid10.com.br/" target="_blank">CID10</a>);
     - Enriquecer os dados relacionados a data e idade;
     - Enriquecer os dados relacionados a coordenadas.
 
 __Load__:
-  - Indexar dados tratados do SINASC em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/) localizado em infraestrutura do [PCDaS](https://bigdata.icict.fiocruz.br/) no Laboratório Nacional de Computação Científica ([LNCC](http://www.lncc.br));
+  - Indexar dados tratados do SINASC em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura do <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no Laboratório Nacional de Computação Científica (<a href="http://www.lncc.br" target="_blank">LNCC</a>);
   - Coletar log de indexação.
 
-A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
+A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. Este processo ETL é reexecutado para cada ano selecionado disponível no servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/" target="_blank">FTP do DATASUS</a>. Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
 
 <h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/ETL_divided.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/ETL_divided.png" target="_blank">
 <p align="center">
   <img width="700" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/ETL_divided.png">
 </p></a>
@@ -36,14 +36,14 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 ---
 ### Fase __Extract__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract.png ">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract.png" target="_blank">
 <p align="center">
   <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract.png">
 </p></a>
 
-#### 1: Acessando o servidor [FTP do Datasus](ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/) e baixando os arquivos com extensão .dbc contendo os dados do SINASC para cada estado e para cada ano disponível/desejado;
+#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do SINASC para cada estado e para cada ano disponível/desejado;
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png" target="_blank">
 <p align="center">
   <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png">
 </p></a>
@@ -127,14 +127,14 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_datasus.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_datasus.png" target="_blank">
 <p align="center">
   <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_datasus.png">
 </p></a>
 
 #### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract_2.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract_2.png" target="_blank">
 <p align="center">
   <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract_2.png">
 </p></a>
@@ -189,7 +189,7 @@ dkuWriteDataset(df_from_DBC, "DNRES",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES.png" target="_blank">
 <p align="center">
   <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES.png">
 </p></a>
@@ -197,14 +197,14 @@ dkuWriteDataset(df_from_DBC, "DNRES",schema = TRUE)
 ---
 ### Fase __Transform__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/transform.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/transform.png" target="_blank">
 <p align="center">
   <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/transform.png">
 </p></a>
 
-A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
+A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
 
-[prepare_DNRES.json](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/prepare_DNRES.json) e [prepare_DNRES.shaker](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/prepare_DNRES.shaker)
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/prepare_DNRES.json" target="_blank">prepare_DNRES.json</a> e <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/prepare_DNRES.shaker" target="_blank">prepare_DNRES.shaker</a>
 
 Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas com nomes em maiúsculo representam dados originais advindos do DATASUS e colunas com nomes em minúsculo representam dados resultantes de tratamento:
 
@@ -249,7 +249,7 @@ IDANOMAL | {9:'Ignorado', 1:'Sim',2:'Não'} | def_anomalia
 
 O enriquecimento dos dados do SIM relacionados a município foram baseados nos dados disponíveis no seguinte link:
 
-[Dados - Município](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.xls)
+<a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.xls" target="_blank">Dados - Município</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
@@ -262,7 +262,7 @@ cod_mun_nasc | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'muni
 
 O enriquecimento dos dados do SIM relacionados a UF foram baseados nos dados disponíveis no seguinte link:
 
-[Dados - UF](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF)
+<a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF" target="_blank">Dados - UF</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
