@@ -352,4 +352,4 @@ O download e a prévia do conjunto de dados resultante de todo o tratamento real
 
 Os dados SINASC indexados no [Elasticsearch](https://www.elastic.co/) possibilitam o desenvovimento de dashboards [Kibana](https://www.elastic.co/products/kibana) para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização no [PCDaS](https://bigdata.icict.fiocruz.br/)):
 
-[Galeria Visual - SINASC](https://bigdata.icict.fiocruz.br/galeria-visual-sinasc)
+[Galeria Visual - SINASC](https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-nascidos-vivos-sinasc/resource/58bfc575-f6df-4c7d-833d-5e97ab0f6995)
