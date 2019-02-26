@@ -26,7 +26,7 @@ A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramen
 
 <h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_divided.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_divided.png" target="_blank">
 <p align="center">
   <img width="700" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_divided.png">
 </p></a>
@@ -36,14 +36,14 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 ---
 ### Fase __Extract__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract.png" target="_blank">
 <p align="center">
   <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract.png">
 </p></a>
 
-#### 1: Acessando o servidor [FTP do Datasus](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/) e baixando os arquivos com extensão .dbc contendo os dados do SIM para cada estado e para cada ano disponível/desejado;
+#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/" target="_blank">FTP do Datasus</a> e baixando os arquivos com extensão .dbc contendo os dados do SIM para cada estado e para cada ano disponível/desejado;
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png" target="_blank">
 <p align="center">
   <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png">
 </p></a>
@@ -127,14 +127,14 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_datasus.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_datasus.png" target="_blank">
 <p align="center">
   <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_datasus.png">
 </p></a>
 
 #### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_2.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_2.png" target="_blank">
 <p align="center">
   <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_2.png">
 </p></a>
@@ -189,7 +189,7 @@ dkuWriteDataset(do_from_DBC, "DORES",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES.png" target="_blank">
 <p align="center">
   <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES.png">
 </p></a>
@@ -197,14 +197,14 @@ dkuWriteDataset(do_from_DBC, "DORES",schema = TRUE)
 ---
 ### Fase __Transform__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_transform.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_transform.png" target="_blank">
 <p align="center">
   <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_transform.png">
 </p></a>
 
-A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
+A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
 
-[prepare_DORES.json](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/prepare_DORES.json) e [prepare_DORES.shaker](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/prepare_DORES.shaker)
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/prepare_DORES.json" target="_blank">prepare_DORES.json</a> e <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/prepare_DORES.shaker" target="_blank">prepare_DORES.shaker</a>
 
 Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas com nomes em maiúsculo representam dados originais advindos do DATASUS e colunas com nomes em minúsculo representam dados resultantes de tratamento:
 
@@ -258,9 +258,9 @@ FONTE | {9:'Ignorado', 1:'Boletim de ocorrência',2:'Hospital',3:'Família',4:'O
 
 #### 3: Enriquecendo os dados relacionados a município:
 
-O enriquecimento dos dados do SIM relacionados a município foram baseados nos dados disponíveis no seguinte link:
+O enriquecimento dos dados do SIM relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
 
-[Dados - Município](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.xls)
+<a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.xls" target="_blank">Dados - Município</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
@@ -273,7 +273,7 @@ cod_mun_ocor | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'muni
 
 O enriquecimento dos dados do SIM relacionados a UF foram baseados nos dados disponíveis no seguinte link:
 
-[Dados - UF](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF)
+<a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF" target="_blank">Dados - UF</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
@@ -284,10 +284,10 @@ ocor_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' |
 
 O enriquecimento dos dados do SIM relacionados a CID10 foram baseados nos dados disponíveis nos seguintes links:
 
-[CID10 - Capítulos](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_capitulos.csv), 
-[CID10 - Grupos](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_grupos.csv), 
-[CID10 - Categorias](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-CATEGORIAS.CSV.utf8), 
-[CID10 - Subcategorias](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-SUBCATEGORIAS.CSV.utf8)
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_capitulos.csv" target="_blank">CID10 - Capítulos</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_grupos.csv" target="_blank">CID10 - Grupos</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-CATEGORIAS.CSV.utf8" target="_blank">CID10 - Categorias</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-SUBCATEGORIAS.CSV.utf8" target="_blank">CID10 - Subcategorias</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
@@ -326,7 +326,7 @@ ocor_LATITUDE e ocor_LONGITUDE | Concatenar coordenadas | ocor_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES_preparados.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES_preparados.png" target="_blank">
 <p align="center">
   <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_DORES_preparados.png">
 </p></a>
@@ -334,22 +334,22 @@ ocor_LATITUDE e ocor_LONGITUDE | Concatenar coordenadas | ocor_coordenadas
 ---
 ### Fase __Load__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_load.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_load.png" target="_blank">
 <p align="center">
   <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_load.png">
 </p></a>
 
-#### 1: Indexando dados tratados do SIM em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/);
+#### 1: Indexando dados tratados do SIM em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
 
-Uma vez finalizada a trasformação/preparação dos dados, estes são indexados em um servidor de banco de dados NoSQL [Elasticsearch](https://www.elastic.co/) localizado em infraestrutura do [PCDaS](https://bigdata.icict.fiocruz.br/) no [LNCC](http://www.lncc.br).
+Uma vez finalizada a trasformação/preparação dos dados, estes são indexados em um servidor de banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura do <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no <a href="http://www.lncc.br" target="_blank">LNCC</a>.
 
 #####  Código Python:
 
-######   O código utilizado para indexação está disponível em formato Jupyter Notebook: [Notebook Python](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/SIM_Elasticsearch.ipynb)
+######   O código utilizado para indexação está disponível em formato Jupyter Notebook: <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/SIM_Elasticsearch.ipynb" target="_blank">Notebook Python</a>
 
 #####  Retorno - log de indexação (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png" target="_blank">
 <p align="center">
   <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png">
 </p></a>
@@ -357,13 +357,13 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 ---
 ###  Dicionário de variáveis - SIM:
 
-###### O dicionário de variáveis do conjunto de dados resultante de todo o tratamento realizado está disponível na [PCDaS](https://bigdata.icict.fiocruz.br/): 
+###### O dicionário de variáveis do conjunto de dados resultante de todo o tratamento realizado está disponível na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>: 
 
-[Dicionário de variáveis - SIM](https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/dict_SIM.csv)
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/dict_SIM.csv" target="_blank">Dicionário de variáveis - SIM</a>
 
 ---
 ### Dashboards Kibana:
 
-Os dados SIM indexados no [Elasticsearch](https://www.elastic.co/) possibilitam o desenvovimento de dashboards [Kibana](https://www.elastic.co/products/kibana) para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização no [PCDaS](https://bigdata.icict.fiocruz.br/)):
+Os dados SIM indexados no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> possibilitam o desenvovimento de dashboards <a href="https://www.elastic.co/products/kibana" target="_blank">Kibana</a> para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização no <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>:
 
-[Galeria Visual - SIM](https://bigdata.icict.fiocruz.br/galeria-visual-sim)
+<a href="https://bigdata.icict.fiocruz.br/galeria-visual-sim" target="_blank">Galeria Visual - SIM</a>
