@@ -247,7 +247,7 @@ IDANOMAL | {9:'Ignorado', 1:'Sim',2:'Não'} | def_anomalia
 
 #### 3: Enriquecendo os dados relacionados a município:
 
-O enriquecimento dos dados do SIM relacionados a município foram baseados nos dados disponíveis no seguinte link:
+O enriquecimento dos dados do SIM relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
 
 <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.xls" target="_blank">Dados - Município</a>
 
@@ -260,7 +260,7 @@ cod_mun_nasc | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'muni
 
 #### 4: Enriquecendo os dados relacionados a UF:
 
-O enriquecimento dos dados do SIM relacionados a UF foram baseados nos dados disponíveis no seguinte link:
+O enriquecimento dos dados do SIM relacionados a UF foram baseados nos dados disponíveis no seguinte arquivo:
 
 <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF" target="_blank">Dados - UF</a>
 
@@ -271,7 +271,7 @@ nasc_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' |
 
 #### 5: Enriquecendo os dados relacionados a CID 10:
 
-O enriquecimento dos dados do SIM relacionados a CID10 foram baseados nos dados disponíveis nos seguintes links:
+O enriquecimento dos dados do SIM relacionados a CID10 foram baseados nos dados disponíveis nos seguintes arquivos:
 
 <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_capitulos.csv" target="_blank">CID10 - Capítulos</a>, 
 <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_grupos.csv" target="_blank">CID10 - Grupos</a>, 
