@@ -273,10 +273,10 @@ nasc_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' |
 
 O enriquecimento dos dados do SIM relacionados a CID10 foram baseados nos dados disponíveis nos seguintes links:
 
-[CID10 - Capítulos](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_capitulos.csv), 
-[CID10 - Grupos](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_grupos.csv), 
-[CID10 - Categorias](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-CATEGORIAS.CSV.utf8), 
-[CID10 - Subcategorias](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-SUBCATEGORIAS.CSV.utf8)
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_capitulos.csv" target="_blank">CID10 - Capítulos</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_grupos.csv" target="_blank">CID10 - Grupos</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-CATEGORIAS.CSV.utf8" target="_blank">CID10 - Categorias</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-SUBCATEGORIAS.CSV.utf8" target="_blank">CID10 - Subcategorias</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
@@ -305,7 +305,7 @@ nasc_LATITUDE e nasc_LONGITUDE | Concatenar coordenadas | nasc_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES_preparados.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES_preparados.png" target="_blank">
 <p align="center">
   <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES_preparados.png">
 </p></a>
@@ -313,22 +313,22 @@ nasc_LATITUDE e nasc_LONGITUDE | Concatenar coordenadas | nasc_coordenadas
 ---
 ### Fase __Load__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/load.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/load.png" target="_blank">
 <p align="center">
   <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/load.png">
 </p></a>
 
-#### 1: Indexando dados tratados do SINASC em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/);
+#### 1: Indexando dados tratados do SINASC em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
 
-Uma vez finalizada a trasformação/preparação dos dados, estes são indexados em um servidor de banco de dados NoSQL [Elasticsearch](https://www.elastic.co/) localizado em infraestrutura do [PCDaS](https://bigdata.icict.fiocruz.br/) no [LNCC](http://www.lncc.br).
+Uma vez finalizada a trasformação/preparação dos dados, estes são indexados em um servidor de banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura da <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no <a href="http://www.lncc.br" target="_blank">LNCC</a>.
 
 #####  Código Python:
 
-######   O código utilizado para indexação está disponível em formato Jupyter Notebook: [Notebook Python](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/SINASC_Elasticsearch.ipynb)
+######   O código utilizado para indexação está disponível em formato Jupyter Notebook: <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/SINASC_Elasticsearch.ipynb" target="_blank">Notebook Python</a>
 
 #####  Retorno - log de indexação (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png" target="_blank">
 <p align="center">
   <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png">
 </p></a>
@@ -343,13 +343,13 @@ O download e a prévia do conjunto de dados resultante de todo o tratamento real
 ---
 ###  Dicionário de variáveis - SINASC:
 
-###### O dicionário de variáveis do conjunto de dados resultante de todo o tratamento realizado está disponível na [PCDaS](https://bigdata.icict.fiocruz.br/): 
+###### O dicionário de variáveis do conjunto de dados resultante de todo o tratamento realizado está disponível na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>: 
 
-[Dicionário de variáveis - SINASC](https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/dict_SINASC.csv)
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/dict_SINASC.csv" target="_blank">Dicionário de variáveis - SINASC</a>
 
 ---
 ### Dashboards Kibana:
 
-Os dados SINASC indexados no [Elasticsearch](https://www.elastic.co/) possibilitam o desenvovimento de dashboards [Kibana](https://www.elastic.co/products/kibana) para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização no [PCDaS](https://bigdata.icict.fiocruz.br/)):
+Os dados SINASC indexados no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> possibilitam o desenvovimento de dashboards <a href="https://www.elastic.co/products/kibana" target="_blank">Kibana</a> para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>:
 
 [Galeria Visual - SINASC](https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-nascidos-vivos-sinasc/resource/58bfc575-f6df-4c7d-833d-5e97ab0f6995)
