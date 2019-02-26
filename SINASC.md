@@ -338,7 +338,7 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 O download e a prévia do conjunto de dados resultante de todo o tratamento realizado e indexado no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> estão disponíveis na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>:
 
-<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-mortalidade-sim/resource/137051c9-7f8c-4980-9149-b84eba1ff927" target="_blank">Prévia e Dados - SINASC</a> 
+<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-nascidos-vivos-sinasc/resource/c1812580-933b-4402-ac83-4a1311b827bc" target="_blank">Prévia e Dados - SINASC</a> 
 
 ---
 ###  Dicionário de variáveis - SINASC:
