@@ -1,7 +1,7 @@
 ## Fluxo ETL: SIM
 
 
-A documentação a seguir apresenta o processo [ETL (extract, transform, load)](https://pt.wikipedia.org/wiki/Extract,_transform,_load) <a href="https://pt.wikipedia.org/wiki/Extract,_transform,_load" target="blank">ETL (extract, transform, load)</a> aplicado aos dados do Sistema de Informações sobre Mortalidade ([SIM](http://www2.datasus.gov.br/DATASUS/index.php?area=060701)) do DATASUS para indexação na [Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)](https://bigdata.icict.fiocruz.br/). O processo ETL aplicado consiste basicamente em:
+A documentação a seguir apresenta o processo [ETL (extract, transform, load)](https://pt.wikipedia.org/wiki/Extract,_transform,_load) aplicado aos dados do Sistema de Informações sobre Mortalidade ([SIM](http://www2.datasus.gov.br/DATASUS/index.php?area=060701)) do DATASUS para indexação na [Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)](https://bigdata.icict.fiocruz.br/). O processo ETL aplicado consiste basicamente em:
 
 __Extract__:
   - Acessar o servidor [FTP do DATASUS](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/) e baixar os arquivos com extensão .dbc contendo os microdados anônimos do SIM para cada estado e para cada ano disponível/desejado;
