@@ -19,7 +19,7 @@ __Transform__:
     - Enriquecer os dados relacionados a coordenadas.
 
 __Load__:
-  - Indexar dados tratados do SIM em banco de dados NoSQL [Elasticsearch](https://www.elastic.co/) localizado em infraestrutura do [PCDaS](https://bigdata.icict.fiocruz.br/) no Laboratório Nacional de Computação Científica ([LNCC](http://www.lncc.br));
+  - Indexar dados tratados do SIM em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura do <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no Laboratório Nacional de Computação Científica (<a href="http://www.lncc.br" target="_blank">LNCC</a>);
   - Coletar log de indexação.
 
 A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta [Dataiku Data Science Studio (DSS)](https://www.dataiku.com/dss/features/connectivity/). Este processo ETL é reexecutado para cada ano selecionado disponível no servidor [FTP do DATASUS](ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/). Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
