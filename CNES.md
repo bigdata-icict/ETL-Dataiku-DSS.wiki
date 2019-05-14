@@ -24,7 +24,7 @@ __Load__:
 
 A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. __Este processo ETL é reexecutado para cada ano e para cada mês selecionado disponível no servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a>__. Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
 
-<h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
+<h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
 
 <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/ETL_CNES_divided.png" target="_blank">
 <p align="center">
@@ -36,16 +36,16 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 ---
 ### Fase __Extract__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract.png" target="_blank">
 <p align="center">
-  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract.png">
+  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract.png">
 </p></a>
 
 #### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do SINASC para cada estado e para cada ano disponível/desejado;
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_1.png" target="_blank">
 <p align="center">
-  <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/fluxoETL_default_extract_1.png">
+  <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_1.png">
 </p></a>
 
 #####  Código R:
@@ -134,9 +134,9 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 
 #### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract_2.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_2.png" target="_blank">
 <p align="center">
-  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/extract_2.png">
+  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_2.png">
 </p></a>
 
 #####  Código R:
@@ -197,9 +197,9 @@ dkuWriteDataset(df_from_DBC, "DNRES",schema = TRUE)
 ---
 ### Fase __Transform__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/transform.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/transform.png" target="_blank">
 <p align="center">
-  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/transform.png">
+  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/transform.png">
 </p></a>
 
 A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
@@ -313,9 +313,9 @@ nasc_LATITUDE e nasc_LONGITUDE | Concatenar coordenadas | nasc_coordenadas
 ---
 ### Fase __Load__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/load.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/load.png" target="_blank">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/load.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/load.png">
 </p></a>
 
 #### 1: Indexando dados tratados do SINASC em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
