@@ -41,7 +41,7 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
   <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract.png">
 </p></a>
 
-#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do SINASC para cada estado e para cada ano disponível/desejado;
+#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do CNES para cada estado, para cada ano e para cada mês disponível/desejado;
 
 <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_1.png" target="_blank">
 <p align="center">
@@ -54,7 +54,7 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 ```r
 download.dbc <- function(ftp_path,
                          dest_files_path = getwd(),
-                         estados = NULL, anos = NULL){
+                         estados = NULL, anos = NULL, meses = NULL){
   require(RCurl)
   require(tidyverse)
   
@@ -76,6 +76,11 @@ download.dbc <- function(ftp_path,
   if(!is.null(anos)){
     filenames <- filenames %>%
       filter(str_detect(filename, paste(anos,sep="",collapse = '|')))
+  }
+  #filtra os meses desejados se estes forem especificados
+  if(!is.null(meses)){
+    filenames <- filenames %>%
+      filter(str_detect(filename, paste(meses,sep="",collapse = '|')))
   }
   
   #faz download dos arquivos selecionados e salva os arquivos em dest_files_path
