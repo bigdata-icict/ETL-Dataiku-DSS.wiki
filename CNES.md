@@ -149,7 +149,7 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 
 #####  Código R:
 
-######   Função para converter, ler e unir os arquivos de dados do SINASC:
+######   Função para converter, ler e unir os arquivos de dados do CNES:
 ```r
 load.dbc <- function(files){
   require(read.dbc)
@@ -173,8 +173,8 @@ library(dplyr)
 #Instala o pacote "read.dbc"
 #install.packages("read.dbc") 
 
-#Caminho para função "load.dbc.sim"
-path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/load.dbc.r"
+#Caminho para função "load.dbc"
+path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/load.dbc.r"
 
 #Carrega função "load.dbc"
 if(!exists("load.dbc", mode="function")) source(path.script)
@@ -187,19 +187,19 @@ datasus_files_list <- dkuReadDataset("datasus")
 #Concatena caminhos e nomes dos arquivos
 datasus_files_list <- paste(datasus_files_list$file_path,datasus_files_list$file_name,sep="")
 
-# Computa retorno da receita: dados do SINASC advindos de todos os arquivos .dbc baixados
+# Computa retorno da receita: dados do CNES advindos de todos os arquivos .dbc baixados
 df_from_DBC <- load.dbc(datasus_files_list)
 
 #============[INTERAÇÂO DSS]============ -> Alternativa: salvar data.frame em arquivo .csv
 # Retornando resultados para dataset do DSS
-dkuWriteDataset(df_from_DBC, "DNRES",schema = TRUE)
+dkuWriteDataset(df_from_DBC, "DATA",schema = TRUE)
 #===========================================
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA.png" target="_blank">
 <p align="center">
-  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES.png">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA.png">
 </p></a>
 
 ---
