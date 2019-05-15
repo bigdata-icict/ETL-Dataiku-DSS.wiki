@@ -50,13 +50,17 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 
 #####  Código R:
 
-######   Função para fazer download de arquivos .dbc do SINASC a partir do FTP do Datasus:
+######   Função para fazer download de arquivos .dbc do CNES a partir do FTP do Datasus:
 ```r
 download.dbc <- function(ftp_path,
                          dest_files_path = getwd(),
                          estados = NULL, anos = NULL, meses = NULL){
   require(RCurl)
   require(tidyverse)
+  require(stringr)
+  
+  anos <- str_pad(as.numeric(anos)-2000, 2, pad = "0")
+  meses <- str_pad(meses, 2, pad = "0")
   
   url <- ftp_path
   #userpwd <- "yourUser:yourPass"
@@ -72,15 +76,12 @@ download.dbc <- function(ftp_path,
     filenames <- filenames %>%
       filter(str_detect(filename, paste(estados,sep="",collapse = '|')))
   }
-  #filtra os anos desejados se estes forem especificados
-  if(!is.null(anos)){
+  #filtra os anos e meses desejados se estes forem especificados
+  aamm <- as.vector(outer(anos, meses, paste, sep=""))
+  #filtra os anos e meses desejados se estes forem especificados
+  if(!is.null(aamm)){
     filenames <- filenames %>%
-      filter(str_detect(filename, paste(anos,sep="",collapse = '|')))
-  }
-  #filtra os meses desejados se estes forem especificados
-  if(!is.null(meses)){
-    filenames <- filenames %>%
-      filter(str_detect(filename, paste(meses,sep="",collapse = '|')))
+      filter(str_detect(filename, paste(aamm,sep="",collapse = '|')))
   }
   
   #faz download dos arquivos selecionados e salva os arquivos em dest_files_path
@@ -92,7 +93,7 @@ download.dbc <- function(ftp_path,
   return(data.frame(file_name=filenames$filename,file_path=dest_files_path))
 }
 ```
-######   Código para fazer download de arquivos .dbc do SINASC a partir do FTP do Datasus:
+######   Código para fazer download de arquivos .dbc do CNES a partir do FTP do Datasus:
 ```r
 #============[INTERAÇÂO DSS]============
 library(dataiku)
@@ -103,7 +104,7 @@ library(dplyr)
 path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/download.dbc.r"
 
 #Caminho FTP Datasus
-ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/NOV/DNRES/"
+ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/"
 
 #============[EDITAR]============
 #Local para salvamento dos arquivos .dbc
@@ -113,7 +114,8 @@ path.data = "path_dbc_files"
 #============[OPCIONAL]============
 #filtros de estado e/ou anos
 estados = NULL #outro exemplo: c("RJ")
-anos = 2016 #outro exemplo: 2000:2014
+anos = 2018 #outro exemplo: 2000:2014
+meses = 12 #outro exemplo: 1:12
 #==================================
 
 #Carrega função "download.dbc"
@@ -121,11 +123,12 @@ if(!exists("download.dbc", mode="function")) source(path.script)
 
 # Computa retorno da receita: nome dos arquivos .dbc baixados
 datasus_files_list <- download.dbc(ftp_path = ftp_path,
-                                       dest_files_path = path.data,
-                                       estados = estados,
-                                       anos = anos)
+                                   dest_files_path = path.data,
+                                   estados = estados,
+                                   anos = anos,
+                                   meses=meses)
 
-#============[INTERAÇÂO DSS]============ -> Alternativa: salvar data.frame em arquivo .csv 
+#=============[INTERAÇÂO DSS]=============== -> Alternativa: salvar data.frame em arquivo .csv 
 # Retornando resultados para dataset do DSS
 dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 #===========================================
