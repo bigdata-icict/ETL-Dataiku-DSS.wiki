@@ -212,7 +212,7 @@ dkuWriteDataset(df_from_DBC, "DATA",schema = TRUE)
 
 A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/prepare_DNRES.json" target="_blank">prepare_DNRES.json</a> e <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SINASC/prepare_DNRES.shaker" target="_blank">prepare_DNRES.shaker</a>
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/prepare_DATA.json" target="_blank">prepare_DNRES.json</a> e <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/prepare_DATA.shaker" target="_blank">prepare_DNRES.shaker</a>
 
 Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas com nomes em maiúsculo representam dados originais advindos do DATASUS e colunas com nomes em minúsculo representam dados resultantes de tratamento:
 
