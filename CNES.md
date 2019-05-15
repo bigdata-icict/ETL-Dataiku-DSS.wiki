@@ -101,7 +101,7 @@ library(dplyr)
 #===========================================
 
 #Caminho para função "download.dbc"
-path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/download.dbc.r"
+path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/download.dbc.r"
 
 #Caminho FTP Datasus
 ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/"
