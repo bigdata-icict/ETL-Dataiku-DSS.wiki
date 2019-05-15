@@ -135,9 +135,9 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_datasus.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_datasus.png" target="_blank">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_datasus.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_datasus.png">
 </p></a>
 
 #### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
@@ -163,7 +163,7 @@ load.dbc <- function(files){
   return(df_from_DBC)
 }
 ```
-######   Código para converter, ler e unir arquivos de dados do SINASC e escrever conjunto de dados resultantes no DSS:
+######   Código para converter, ler e unir arquivos de dados do CNES e escrever conjunto de dados resultantes no DSS:
 ```r
 #============[INTERAÇÂO DSS]============
 library(dataiku)
