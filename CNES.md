@@ -221,27 +221,28 @@ Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas
 
 Coluna | Valores aceitos | Valores inválidos são substituídos por
 ------------ | ------------- | -------------
-PARTO | [1,2,9] | [9]
-SEXO | [0,1,2,'M','F'] | [0]
-RACACOR | [1,2,3,4,5] | [9]
-ESTCIVMAE | [1,2,3,4,5,9] | [9]
-ESCMAE | [1,2,3,4,5,9] | [9]
-LOCNASC | [1,2,3,4,9] | [9]
-IDANOMAL | [1,2,9] | [9]
-GRAVIDEZ | [1,2,3,9] | [9]
-GESTACAO | [1,2,3,4,5,6,9] | [9]
-CONSULTAS | [1,2,3,4,9] | [9]
-PESO | números inteiros | []
-IDADEMAE | números inteiros | []
-CODOCUPMAE | números inteiros | []
-QTDFILVIVO | números inteiros | []
-QTDFILMORT | números inteiros | []
+PF_PJ | [1,3] | []
+NIV_DEP | [1,3] | []
+ORGEXPED | [1,2] | []
+AV_ACRED | [1,2] | []
+AV_PNASS | [1,2] | []
+REGSAUDE | conjunto de caracteres reconhecidos | []
+MICR_REG | conjunto de caracteres reconhecidos | []
+DISTRSAN | conjunto de caracteres reconhecidos | []
+DISTRADM | conjunto de caracteres reconhecidos | []
 
 #### 2: Decodificando e enriquecendo os dados:
 
 Coluna | Códigos | Coluna resultante
 ------------ | ------------- | -------------
-SEXO | {'M':1, 'F':2} | SEXO
+CLASAVAL | {1:"ACREDITADO NO NÍV.1", 2:"ACREDITADO NO NÍV.2", 3:"ACREDITADO NO NÍV.3", 0:"NÃO ATENDEU AOS PADRÕES MÍNIMOS", 9:"Nível Avaliação não informado"} | def_clasaval
+TP_PREST | {30:"PUBLICO FEDERAL", 40:"PUBLICO ESTADUAL", 50:"PUBLICO MUNICIPAL", 61:"FILANTROPICO COM CNAS VALIDO", 80:"SINDICATO", 20:"PRIVADO COM FINS LUCRATIVOS", 22:"PRIVADO OPTANTE PELO SIMPLES", 60:"PRIVADO SEM FINS LUCRATIVOS", 99:"TIPO DE PRESTADOR NÃO INFORMADO"} | def_tp_prest
+NIV_HIER | {01:"NH 1-PAB-PABA", 02:"NH 2-Média M1", 03:"NH 3-Média M2 e M3", 04:"NH 4-AltaComplex.Ambul.", 05:"NH 5-Baixa M1 e M2", 06:"NH 6-Média M2 e M3", 07:"NH 7-Média M3", 08:"NH 8-AltaCompl.Hos/Amb.", 00:"NH não informado", 99:"NH não informado"} | def_niv_hier
+CLIENTEL | {01:"Atendimento de demanda espontânea", 02:"Atendimento de demanda referenciada", 03:"Atendimento de demanda espontânea e referenciada", 00:"Fluxo de Clientela não exigido", 99:"Fluxo de Clientela não informado"} | def_clientel
+NATUREZA | {01:"Administração Direta da Saúde (MS, SES, e SMS)", 02:"Adm Direta outros orgãos (MEX, MEx, Marinha,...)", 03:"Adm Indireta - Autarquias", 04:"Adm Indireta - Fundação Pública", 05:"Adm Indireta - Empresa Pública", 06:"Adm Indireta - Organização Social Pública", 07:"Empresa Privada", 08:"Fundação Privada", 09:"Cooperativa", 10:"Serviço Social Autônomo", 11:"Entidade Beneficente SEM fins lucrativos", 12:"Economia MIsta", 13:"Sindicato", 00:"Natureza inexistente", 0:"Natureza inexistente", 99:"Natureza não informada"} | def_natureza
+
+
+
 SEXO | {0:"Ignorado",1:"Masculino", 2:"Feminino"} | def_sexo
 RACACOR | {1:"Branca",2:"Preta",3:"Amarela",4:"Parda",5:"Indígena", 9:"Ignorado"} | def_raca_cor
 ESTCIVMAE | {1:"Solteiro", 2:"Casado", 3:"Viúvo",4:"Separado Judic./Divorciado",5:"União consensual",9:"Ignorado"} | def_est_civil
@@ -252,6 +253,16 @@ GESTACAO | {1:'Menos de 22 semanas', 2:'22 a 27 semanas', 3:'28 a 31 semanas', 4
 PARTO | {9:"Ignorado",1:"Vaginal",2:"Cesáreo"} | def_parto
 CONSULTAS | {9:'Ignorado', 1:'Nenhuma',2:'de 1 a 3', 3:'de 4 a 6',4:'7 e mais'} | def_consultas
 IDANOMAL | {9:'Ignorado', 1:'Sim',2:'Não'} | def_anomalia
+
+##### Enriquecendo os dados relacionados ao tipo de unidade de saúde:
+
+O enriquecimento dos dados do CNES relacionados ao tipo de unidade de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "TIPOS DE ESTABELECIMENTO"):
+
+<a href="ftp://ftp.datasus.gov.br/cnes/Download/SCNES_DOMINIOS.ZIP" target="_blank">Tabelas de Domínio - CNES</a>
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+TP_UNID | Fazer junção ("left join") com base na coluna 'TP_ESTAB' em 'TP_ESTAB' e extração da coluna 'DESCRICAO' | def_tp_unid
 
 #### 3: Enriquecendo os dados relacionados a município:
 
