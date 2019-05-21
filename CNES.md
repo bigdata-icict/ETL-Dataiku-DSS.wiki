@@ -242,18 +242,6 @@ CLIENTEL | {01:"Atendimento de demanda espontânea", 02:"Atendimento de demanda 
 NATUREZA | {01:"Administração Direta da Saúde (MS, SES, e SMS)", 02:"Adm Direta outros orgãos (MEX, MEx, Marinha,...)", 03:"Adm Indireta - Autarquias", 04:"Adm Indireta - Fundação Pública", 05:"Adm Indireta - Empresa Pública", 06:"Adm Indireta - Organização Social Pública", 07:"Empresa Privada", 08:"Fundação Privada", 09:"Cooperativa", 10:"Serviço Social Autônomo", 11:"Entidade Beneficente SEM fins lucrativos", 12:"Economia MIsta", 13:"Sindicato", 00:"Natureza inexistente", 0:"Natureza inexistente", 99:"Natureza não informada"} | def_natureza
 
 
-
-SEXO | {0:"Ignorado",1:"Masculino", 2:"Feminino"} | def_sexo
-RACACOR | {1:"Branca",2:"Preta",3:"Amarela",4:"Parda",5:"Indígena", 9:"Ignorado"} | def_raca_cor
-ESTCIVMAE | {1:"Solteiro", 2:"Casado", 3:"Viúvo",4:"Separado Judic./Divorciado",5:"União consensual",9:"Ignorado"} | def_est_civil
-LOCNASC | {9:"Ignorado",1:"Hospital",2:"Outro Estab. Saúde", 3:"Domicílio", 4:"Outros"} | def_loc_nasc
-ESCMAE | {1:"Nenhuma",2:"1 a 3 anos",3:"4 a 7 anos",4:"8 a 11 anos",5:"12 e mais",9:"Ignorado"} | def_escol_mae
-GRAVIDEZ | {9:'Ignorado', 1:'Única',2:'Dupla',3:'Tripla ou mais'} | def_gravidez
-GESTACAO | {1:'Menos de 22 semanas', 2:'22 a 27 semanas', 3:'28 a 31 semanas', 4:'32 a 36 semanas', 5:'37 a 41 semanas', 6:'42 semanas e mais', 9:'Ignorado'} | def_gestacao
-PARTO | {9:"Ignorado",1:"Vaginal",2:"Cesáreo"} | def_parto
-CONSULTAS | {9:'Ignorado', 1:'Nenhuma',2:'de 1 a 3', 3:'de 4 a 6',4:'7 e mais'} | def_consultas
-IDANOMAL | {9:'Ignorado', 1:'Sim',2:'Não'} | def_anomalia
-
 ##### Enriquecendo os dados relacionados ao tipo de unidade de saúde:
 
 O enriquecimento dos dados do CNES relacionados ao tipo de unidade de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "TIPOS DE ESTABELECIMENTO"):
