@@ -302,9 +302,9 @@ mun_LATITUDE e mun_LONGITUDE | Concatenar coordenadas | mun_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES_preparados.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA_prep.png" target="_blank">
 <p align="center">
-  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES_preparados.png">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA_prep.png">
 </p></a>
 
 ---
@@ -315,7 +315,7 @@ mun_LATITUDE e mun_LONGITUDE | Concatenar coordenadas | mun_coordenadas
   <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/load.png">
 </p></a>
 
-#### 1: Indexando dados tratados do SINASC em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
+#### 1: Indexando dados tratados do CNES em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
 
 Uma vez finalizada a trasformação/preparação dos dados, estes são indexados em um servidor de banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura da <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no <a href="http://www.lncc.br" target="_blank">LNCC</a>.
 
@@ -325,17 +325,17 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 #####  Retorno - log de indexação (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_bulk.png" target="_blank">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIM/preview_bulk_elasticsearch.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_bulk.png">
 </p></a>
 
 ---
-###  Dados e dicionário de variáveis - SINASC:
+###  Dados e dicionário de variáveis - CNES:
 
 O download e a prévia do conjunto de dados resultante de todo o tratamento realizado e indexado no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> estão disponíveis na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>, assim como o dicionário de variáveis:
 
-<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-nascidos-vivos-sinasc/resource/c1812580-933b-4402-ac83-4a1311b827bc" target="_blank">Dados e dicionário de variáveis - SINASC</a> 
+<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/cadastro-nacional-de-estabelecimentos-de-saude-cnes/resource/7bcf4f68-f2e9-4e06-87b5-229358702efc" target="_blank">Dados e dicionário de variáveis - CNES</a> 
 
 ---
 ### Dashboards Kibana:
