@@ -240,7 +240,18 @@ TP_PREST | {30:"PUBLICO FEDERAL", 40:"PUBLICO ESTADUAL", 50:"PUBLICO MUNICIPAL",
 NIV_HIER | {01:"NH 1-PAB-PABA", 02:"NH 2-Média M1", 03:"NH 3-Média M2 e M3", 04:"NH 4-AltaComplex.Ambul.", 05:"NH 5-Baixa M1 e M2", 06:"NH 6-Média M2 e M3", 07:"NH 7-Média M3", 08:"NH 8-AltaCompl.Hos/Amb.", 00:"NH não informado", 99:"NH não informado"} | def_niv_hier
 CLIENTEL | {01:"Atendimento de demanda espontânea", 02:"Atendimento de demanda referenciada", 03:"Atendimento de demanda espontânea e referenciada", 00:"Fluxo de Clientela não exigido", 99:"Fluxo de Clientela não informado"} | def_clientel
 NATUREZA | {01:"Administração Direta da Saúde (MS, SES, e SMS)", 02:"Adm Direta outros orgãos (MEX, MEx, Marinha,...)", 03:"Adm Indireta - Autarquias", 04:"Adm Indireta - Fundação Pública", 05:"Adm Indireta - Empresa Pública", 06:"Adm Indireta - Organização Social Pública", 07:"Empresa Privada", 08:"Fundação Privada", 09:"Cooperativa", 10:"Serviço Social Autônomo", 11:"Entidade Beneficente SEM fins lucrativos", 12:"Economia MIsta", 13:"Sindicato", 00:"Natureza inexistente", 0:"Natureza inexistente", 99:"Natureza não informada"} | def_natureza
-
+RETENCAO | {10:"Estabelecimento PUBLICO", 11:"Estabelecimento FILANTROPICO", 12:"Estabelecimento SEM FINS LUCRATIVOS", 13:"Estabelecimento PRIVADO LUCRATIVA SIMPLES", 14:"Estabelecimento PRIVADO LUCRATIVA", 15:"Estabelecimento SINDICAL", 16:"Estabelecimento PESSOA FISICA", 00:"Retenção estab. não  informada", 99:"Retenção estab. não  informada"} | def_retencao
+COD_IR | {10:"Estabelecimento PUBLICO", 11:"Estabelecimento FILANTROPICO", 12:"Estabelecimento SEM FINS LUCRATIVOS", 13:"Estabelecimento PRIVADO LUCRATIVA SIMPLES", 14:"Estabelecimento PRIVADO LUCRATIVA", 15:"Estabelecimento SINDICAL", 16:"Estabelecimento PESSOA FISICA", 19:"Estabelecimento Ret.Manten.código 19", IR:"Estabelecimento Ret.Manten.código IR", 00:"Retenção de tributos da mantenedora não informada", 99:"Retenção de tributos da mantenedora não informada"} | def_cod_ir
+ATIVIDAD | {01:"Unidade Universitária", 02:"Unidade Escola Superior Isolada", 03:"Unidade Auxiliar de Ensino", 04:"Unidade SEM atividade de Ensino", 05:"Hospital de Ensino", 99:"Atividade Ensino não informada"} | def_atividad
+ESFERA_A | {01:"FEDERAL", 02:"ESTADUAL", 03:"MUNICIPAL", 04:"PRIVADA", 99:"Esfera não informada
+"} | def_esfera_a
+TPGESTAO | {D:"DUPLA", E:"ESTADUAL", M:"MUNICIPAL", S:"SEM GESTÃO", Z:"SEM GESTÃO", -Z:"NÃO INFORMADO"} | def_tpgestao
+TURNO_AT | {01:"ATENDIMENTO SOMENTE PELA MANHA", 02:"ATENDIMENTO SOMENTE A TARDE", 03:"ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE", 04:"ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE", 05:"ATENDIMENTO COM TURNOS INTERMITENTES", 06:"ATENDIMENTO CONTINUO DE 24 HORAS/DIA (PLANTAO: INCLUI SABADOS DOMINGOS E FERIADOS)", 07:"ATENDIMENTO SOMENTE A NOITE"} | def_turno_at
+PF_PJ | {1:"Física", 3:"Jurídica"} | def_pf_pj
+NIV_DEP | {1:"Individual", 3:"Mantida"} | def_niv_dep
+ORGEXPED | {1:"SES", 2:"SMS"} | def_orgexped
+AV_ACRED | {1:"Sim", 2:"Não"} | def_av_acred
+AV_PNASS | {1:"Sim", 2:"Não"} | def_av_pnass
 
 ##### Enriquecendo os dados relacionados ao tipo de unidade de saúde:
 
@@ -250,65 +261,44 @@ O enriquecimento dos dados do CNES relacionados ao tipo de unidade de saúde for
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
-TP_UNID | Fazer junção ("left join") com base na coluna 'TP_ESTAB' em 'TP_ESTAB' e extração da coluna 'DESCRICAO' | def_tp_unid
+TP_UNID | Fazer junção ("left join") com base na coluna 'TIPO DE ESTABELECIMENTO' na planilha 'TIPOS DE ESTABELECIMENTO' e extração da coluna 'DESCRIÇÃO' | def_tp_unid
 
 #### 3: Enriquecendo os dados relacionados a município:
 
-O enriquecimento dos dados do SIM relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
+O enriquecimento dos dados do CNES relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
 
 <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.xls" target="_blank">Dados - Município</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
-CODMUNRES | Truncar para um máximo de 6 caracteres | cod_mun_res
-cod_mun_res | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'municipios' | ["res_MUNCOD", "res_MUNNOME", "res_MUNNOMEX", "res_AMAZONIA", "res_FRONTEIRA", "res_CAPITAL", "res_UFCOD", "res_MSAUDCOD", "res_RSAUDCOD", "res_CSAUDCOD", "res_LATITUDE", "res_LONGITUDE", "res_ALTITUDE", "res_AREA", "res_codigo_adotado"]
-CODMUNNASC | Truncar para um máximo de 6 caracteres | cod_mun_nasc
-cod_mun_nasc | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'municipios' | ["nasc_MUNCOD", "nasc_MUNNOME", "nasc_MUNNOMEX", "nasc_AMAZONIA", "nasc_FRONTEIRA", "nasc_CAPITAL", "nasc_UFCOD", "nasc_MSAUDCOD", "nasc_RSAUDCOD", "nasc_CSAUDCOD", "nasc_LATITUDE", "nasc_LONGITUDE", "nasc_ALTITUDE", "nasc_AREA", "nasc_codigo_adotado"]
+CODUFMUN | Truncar para um máximo de 6 caracteres | cod_mun
+cod_mun | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'municipios' | ["mun_MUNCOD", "mun_MUNNOME", "mun_MUNNOMEX", "mun_AMAZONIA", "mun_FRONTEIRA", "mun_CAPITAL", "mun_UFCOD", "mun_MSAUDCOD", "mun_RSAUDCOD", "mun_CSAUDCOD", "mun_LATITUDE", "mun_LONGITUDE", "mun_ALTITUDE", "mun_AREA", "mun_codigo_adotado"]
+cod_mun e mun_MUNCOD | Remoção de colunas desnecessárias | []
 
 #### 4: Enriquecendo os dados relacionados a UF:
 
-O enriquecimento dos dados do SIM relacionados a UF foram baseados nos dados disponíveis no seguinte arquivo:
+O enriquecimento dos dados do CNES relacionados a UF foram baseados nos dados disponíveis no seguinte arquivo:
 
 <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF" target="_blank">Dados - UF</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
-res_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["res_SIGLA_UF", "res_CODIGO_UF", "res_NOME_UF"]
-nasc_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["nasc_SIGLA_UF", "nasc_CODIGO_UF", "nasc_NOME_UF"]
+mun_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["uf_SIGLA_UF", "uf_CODIGO_UF", "uf_NOME_UF"]
+mun_UFCOD | Remoção de coluna desnecessária | []
 
-#### 5: Enriquecendo os dados relacionados a CID 10:
-
-O enriquecimento dos dados do SIM relacionados a CID10 foram baseados nos dados disponíveis nos seguintes arquivos:
-
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_capitulos.csv" target="_blank">CID10 - Capítulos</a>, 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_grupos.csv" target="_blank">CID10 - Grupos</a>, 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-CATEGORIAS.CSV.utf8" target="_blank">CID10 - Categorias</a>, 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-SUBCATEGORIAS.CSV.utf8" target="_blank">CID10 - Subcategorias</a>
-
-Coluna base | Operação | Colunas resultantes
------------- | ------------- | -------------
-CODANOMAL | Truncar para um máximo de 3 caracteres | CODANOMAL_tmp_1
-CODANOMAL | Truncar para um máximo de 4 caracteres | CODANOMAL_tmp_2
-CODANOMAL_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_capitulos' e extração da coluna 'descricao_breve' | codanomal_capitulo
-CODANOMAL_tmp_1 | Fazer junção ("left join") com base na coluna 'codigo' em 'cid10_grupos' e extração da coluna 'descricao_breve' | codanomal_grupo
-CODANOMAL_tmp_1 | Fazer junção ("left join") com base na coluna 'CAT' em 'cid10_categorias' e extração da coluna 'DESCRABREV' | codanomal_categoria
-CODANOMAL_tmp_2 | Fazer junção ("left join") com base na coluna 'SUBCAT' em 'cid10_subcategorias' e extração da coluna 'DESCRABREV' | codanomal_subcategoria
-CODANOMAL_tmp_1 e CODANOMAL_tmp_2 | Remoção de colunas | []
-
-#### 6: Enriquecendo os dados relacionados a data e idade:
+#### 5: Enriquecendo os dados relacionados a data:
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
-DTNASC | Converter para tipo data | data_nasc
-data_nasc | Extrair ano (se 1996 <= ano <= 2016) | ano_nasc
-data_nasc | Extrair dia da semana | dia_semana_nasc
+COMPETEN | Extrair ano (se 2005 <= ano <= ano_atual) | ano_competen
+COMPETEN | Extrair mês | mes_competen
+ano_competen e mes_competen | Concatenar ano e mês de competência | def_competen
 
-#### 7: Enriquecendo os dados relacionados a coordenadas:
+#### 6: Enriquecendo os dados relacionados a coordenadas:
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
-res_LATITUDE e res_LONGITUDE | Concatenar coordenadas | res_coordenadas
-nasc_LATITUDE e nasc_LONGITUDE | Concatenar coordenadas | nasc_coordenadas
+mun_LATITUDE e mun_LONGITUDE | Concatenar coordenadas | mun_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
