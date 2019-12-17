@@ -299,9 +299,14 @@ mun_UFCOD | Remoção de coluna desnecessária | []
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
-COMPETEN | Extrair ano (se 2005 <= ano <= ano_atual) | ano_competen
-COMPETEN | Extrair mês | mes_competen
-ano_competen e mes_competen | Concatenar ano e mês de competência | def_competen
+DT_INTER | Criação de variável de data de internação no formato “date”, utilizando a seguinte expressão
+if(isError(asDate(strval("DT_INTER"),"yyyyMMdd")),null,asDate(strval("DT_INTER"),"yyyyMMdd")) | dt_inter
+DT_SAIDA | Criação de variável de data de saída no formato “date”, utilizando a seguinte expressão
+if(isError(asDate(strval("DT_SAIDA"),"yyyyMMdd")),null,asDate(strval("DT_SAIDA"),"yyyyMMdd")) | dt_saida
+dt_inter | Extração do ano da internação | ano_internacao
+dt_inter | Extração do dia da semana da internação | dia_semana_internacao
+dt_saida | Extração do ano da saída | ano_saida
+dt_saida | Extração do dia da semana da saída | dia_semana_saida
 
 #### 5: Enriquecendo os dados relacionados a coordenadas:
 
