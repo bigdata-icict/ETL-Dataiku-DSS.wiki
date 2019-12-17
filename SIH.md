@@ -1,10 +1,10 @@
-## Fluxo ETL: SIH
+## Fluxo ETL: SIHSUS
 
 
-A documentação a seguir apresenta o processo <a href="https://pt.wikipedia.org/wiki/Extract,_transform,_load" target="_blank">ETL (extract, transform, load)</a> aplicado aos dados do Cadastro Nacional de Estabelecimentos de Saúde (<a href="http://datasus.saude.gov.br/sistemas-e-aplicativos/cadastros-nacionais/cnes" target="_blank">CNES</a>) do DATASUS para indexação na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)</a>. O processo ETL aplicado consiste basicamente em:
+A documentação a seguir apresenta o processo <a href="https://pt.wikipedia.org/wiki/Extract,_transform,_load" target="_blank">ETL (extract, transform, load)</a> aplicado aos dados do Sistema de Informações Hospitalares do SUS (<a href="http://datasus.saude.gov.br/sistemas-e-aplicativos/hospitalares/sihsus" target="_blank">SIHSUS</a>) do DATASUS para indexação na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)</a>. O processo ETL aplicado consiste basicamente em:
 
 __Extract__:
-  - Acessar o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a> e baixar os arquivos com extensão .dbc contendo os microdados do CNES para cada estado, para cada ano e para cada mês disponível/desejado;
+  - Acessar o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/" target="_blank">FTP do DATASUS</a> e baixar os arquivos com extensão .dbc contendo os microdados do SIHSUS para cada estado, para cada ano e para cada mês disponível/desejado;
   - Converter os arquivos baixados para a extensão .dbf;
   - Ler e unir os arquivos em um único conjunto de dados para posterior tratamento.
 
