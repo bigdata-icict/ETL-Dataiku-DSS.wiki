@@ -342,8 +342,7 @@ dt_inter | Extração do ano da internação | ano_internacao
 dt_inter | Extração do dia da semana da internação | dia_semana_internacao
 dt_saida | Extração do ano da saída | ano_saida
 dt_saida | Extração do dia da semana da saída | dia_semana_saida
-IDADE | Criar variável de idade em anos, considerando a variável “COD_IDADE”, utilizando a seguinte função
-```if cod_idade < 4: # Idade em mêses ou dias  return 0 else: return idade``` | def_idade_anos
+IDADE | Criar variável de idade em anos, considerando a variável “COD_IDADE” (0 se idade em mêses ou dias (cod_idade < 4)) | def_idade_anos
 def_idade_anos | Criar variável de faixa etária utilizando o seguinte critério {'<1a': idade < 1; '1-4a': idade >= 1 e idade < 5; '5-14a': idade >= 5 e idade < 15; '15-49a': idade >= 15 and idade < 50; '50e+a':idade >= 50} | def_idade_bas
 def_idade_anos | Criar variável de faixa etária utilizando o seguinte critério {'<1a': idade < 1; '1-4a': idade >= 1 e idade < 5; '5-14a': idade >= 5 e idade < 15; '15-24a': idade >= 15 and idade < 25; '25-34a': idade >= 25 and idade < 35; '35-44a': idade >= 35 and idade < 45; '45-54a': idade >= 45 and idade < 55; '55-64a': idade >= 55 and idade < 65; '65e+a': idade >= 65} | def_idade_pub
 def_idade_anos | Criar variável de faixa etária utilizando o seguinte critério {'<1a': idade < 1; '1-4a': idade >= 1 e idade < 5; '5-9a': idade >= 5 e idade < 10; '10-14a': idade >= 10 and idade < 15; '15-19a': idade >= 15 and idade < 20; '20-24a': idade >= 20 and idade < 25; '25-29a': idade >= 25 and idade < 30; '30-34a': idade >= 30 and idade < 35; '35-39a': idade >= 35 and idade < 40; '40-44a': idade >= 40 and idade < 45; '45-49a': idade >= 45 and idade < 50; '50-54a': idade >= 50 and idade < 55; '55-59a': idade >= 55 and idade < 60; '60-64a': idade >= 60 and idade < 65; '65-69a': idade >= 65 and idade < 70; '70-74a': idade >= 70 and idade < 75; '75-79a': idade >= 75 and idade < 80; '80e+a': idade >= 80} | def_idade_18
