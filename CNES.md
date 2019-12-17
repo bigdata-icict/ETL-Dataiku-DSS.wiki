@@ -5,8 +5,7 @@ A documentação a seguir apresenta o processo <a href="https://pt.wikipedia.org
 
 __Extract__:
   - Acessar o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a> e baixar os arquivos com extensão .dbc contendo os microdados do CNES para cada estado, para cada ano e para cada mês disponível/desejado;
-  - Converter os arquivos baixados para a extensão .dbf;
-  - Ler e unir os arquivos em um único conjunto de dados para posterior tratamento.
+  - Converter os arquivos baixados para a extensão .dbf.
 
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
