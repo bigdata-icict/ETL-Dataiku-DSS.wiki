@@ -24,9 +24,9 @@ A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramen
 
 <h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/ETL_CNES_divided.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/ETL_SIH_divided.png" target="_blank">
 <p align="center">
-  <img width="700" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/ETL_CNES_divided.png">
+  <img width="700" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/ETL_SIH_divided.png">
 </p></a>
 
 Detalhes de código/dados da implementação do fluxo ETL são apresentados a seguir.
@@ -34,16 +34,16 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 ---
 ### Fase __Extract__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/extract.png" target="_blank">
 <p align="center">
-  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract.png">
+  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/extract.png">
 </p></a>
 
-#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do CNES para cada estado, para cada ano e para cada mês disponível/desejado;
+#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do SIH para cada estado, para cada ano e para cada mês disponível/desejado;
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_1.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/extract_1.png" target="_blank">
 <p align="center">
-  <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_1.png">
+  <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/extract_1.png">
 </p></a>
 
 #####  Código R:
@@ -99,7 +99,7 @@ library(dplyr)
 #===========================================
 
 #Caminho para função "download.dbc"
-path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/download.dbc.r"
+path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/download.dbc.r"
 
 #Caminho FTP Datasus
 ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/"
@@ -133,16 +133,16 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_datasus.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/preview_datasus.png" target="_blank">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_datasus.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/preview_datasus.png">
 </p></a>
 
 #### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_2.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/extract_2.png" target="_blank">
 <p align="center">
-  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_2.png">
+  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/extract_2.png">
 </p></a>
 
 #####  Código R:
@@ -195,22 +195,22 @@ dkuWriteDataset(df_from_DBC, "DATA",schema = TRUE)
 ```
 #####  Retorno (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/preview_DATA.png" target="_blank">
 <p align="center">
-  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA.png">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/preview_DATA.png">
 </p></a>
 
 ---
 ### Fase __Transform__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/transform.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/transform.png" target="_blank">
 <p align="center">
-  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/transform.png">
+  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/transform.png">
 </p></a>
 
 A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/prepare_DATA.json" target="_blank">prepare_DATA.json</a> e <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/prepare_DATA.shaker" target="_blank">prepare_DATA.shaker</a>
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIH/prepare_DATA.json" target="_blank">prepare_DATA.json</a> e <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIH/prepare_DATA.shaker" target="_blank">prepare_DATA.shaker</a>
 
 Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas com nomes em maiúsculo representam dados originais advindos do DATASUS e colunas com nomes em minúsculo representam dados resultantes de tratamento:
 
@@ -262,11 +262,11 @@ TPDISEC7 | {1:"Pré-existente", 2:"Adquirido", 0:""} | def_tpdisec7
 TPDISEC8 | {1:"Pré-existente", 2:"Adquirido", 0:""} | def_tpdisec8
 TPDISEC9 | {1:"Pré-existente", 2:"Adquirido", 0:""} | def_tpdisec9
 
-##### Enriquecendo os dados relacionados ao tipo de unidade de saúde:
+##### Enriquecendo os dados relacionados ao tipo de unidade de saúde #TODO:
 
 O enriquecimento dos dados do SIHSUS relacionados ao tipo de unidade de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "TIPOS DE ESTABELECIMENTO"):
 
-<a href="ftp://ftp.datasus.gov.br/cnes/Download/SCNES_DOMINIOS.ZIP" target="_blank">Tabelas de Domínio - CNES</a>
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIH/bases_auxiliares.zip?raw=true" target="_blank">Tabelas Auxiliares - SIH</a>
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
@@ -357,17 +357,17 @@ ocor_LATITUDE e ocor_LONGITUDE | Concatenar coordenadas | ocor_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA_prep.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/preview_DATA_prep.png" target="_blank">
 <p align="center">
-  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA_prep.png">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/preview_DATA_prep.png">
 </p></a>
 
 ---
 ### Fase __Load__:
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/load.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/load.png" target="_blank">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/load.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/load.png">
 </p></a>
 
 #### 1: Indexando dados tratados do SIHSUS em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
@@ -376,13 +376,13 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 #####  Código Python:
 
-######   O código utilizado para indexação está disponível em formato Jupyter Notebook: <a href="https://nbviewer.jupyter.org/github/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/CNES_Elasticsearch.ipynb" target="_blank">Notebook Python</a>
+######   O código utilizado para indexação está disponível em formato Jupyter Notebook: <a href="https://nbviewer.jupyter.org/github/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIH/SIH_Elasticsearch.ipynb" target="_blank">Notebook Python</a>
 
 #####  Retorno - log de indexação (exemplo):
 
-<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_bulk.png" target="_blank">
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/preview_bulk.png" target="_blank">
 <p align="center">
-  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_bulk.png">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SIH/preview_bulk.png">
 </p></a>
 
 ---
