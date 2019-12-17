@@ -9,7 +9,7 @@ __Extract__:
 
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
-    - Decodificar e enriquecer os dados de acordo com <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/dict_CNES.csv" target="_blank">dicionário de dados do CNES</a>;
+    - Decodificar e enriquecer os dados de acordo com <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIH/dict_SIH.csv" target="_blank">dicionário de dados do SIHSUS</a>;
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde (<a href="http://www.datasus.gov.br/cid10/V2008/cid10.htm" target="_blank">CID10</a>);
@@ -17,10 +17,10 @@ __Transform__:
     - Enriquecer os dados relacionados a coordenadas.
 
 __Load__:
-  - Indexar dados tratados do CNES em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura do <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no Laboratório Nacional de Computação Científica (<a href="http://www.lncc.br" target="_blank">LNCC</a>);
+  - Indexar dados tratados do SIHSUS em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura do <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no Laboratório Nacional de Computação Científica (<a href="http://www.lncc.br" target="_blank">LNCC</a>);
   - Coletar log de indexação.
 
-A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. __Este processo ETL é reexecutado para cada ano e para cada mês selecionado disponível no servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a>__. Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
+A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. __Este processo ETL é reexecutado para cada ano e para cada mês selecionado disponível no servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/" target="_blank">FTP do DATASUS</a>__. Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
 
 <h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
 
