@@ -13,7 +13,7 @@ __Transform__:
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde (<a href="http://www.datasus.gov.br/cid10/V2008/cid10.htm" target="_blank">CID10</a>);
-    - Enriquecer os dados relacionados a datas;
+    - Enriquecer os dados relacionados a datas e idade;
     - Enriquecer os dados relacionados a coordenadas.
 
 __Load__:
@@ -332,7 +332,7 @@ diag_secun | Junção (left join) com base na coluna “diag_secun” na planilh
 diag_secun | Remoção (drop) da variável “diag_secun” | ---
 DIAGSEC1 | Junção (left join) com base na coluna “DIAGSEC1” na planilha “cid10_subcategorias” e extração da coluna “value” | def_diag_secun1_subcat
 
-#### 5: Enriquecendo os dados relacionados a data:
+#### 5: Enriquecendo os dados relacionados a datas e idade:
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
@@ -342,6 +342,112 @@ dt_inter | Extração do ano da internação | ano_internacao
 dt_inter | Extração do dia da semana da internação | dia_semana_internacao
 dt_saida | Extração do ano da saída | ano_saida
 dt_saida | Extração do dia da semana da saída | dia_semana_saida
+
+IDADE | Criar variável de idade em anos, considerando a variável “COD_IDADE”, utilizando a seguinte função
+def process(row):
+idade = int(row["IDADE"])
+    cod_idade = int(row["COD_IDADE"])
+    
+    if cod_idade < 4: # Idade em mêses ou dias
+        return 0
+    return idade	def_idade_anos
+def_idade_anos	Validação da idade utilizando a seguinte função
+
+def process(row):
+    idade = row["IDADE"]
+    unidade_idade = row["COD_IDADE"]
+    
+    try:
+        int(idade)
+    except:
+        return None
+    
+    if len(idade)>3:
+        return None
+    
+    if unidade_idade<4:
+        return 0
+    
+    return idade | def_idade_anos
+def_idade_anos | Criar variável de faixa etária utilizando a seguinte função
+def process(row):
+idade = int(row["def_idade_anos"])
+    
+    if idade < 1:
+        return "<1a"
+    if idade >= 1 and idade < 5:
+        return "1-4a"
+    if idade >= 5 and idade < 15:
+        return "5-14a"
+    if idade >= 15 and idade < 50:
+        return "15-49a"
+    if idade >= 50:
+        return "50e+a"
+    else: None | def_idade_bas
+def_idade_anos | Criar variável de faixa etária utilizando a seguinte função
+def process(row):
+idade = int(row["def_idade_anos"])
+    
+    if idade < 1:
+        return "<1a"
+    if idade >= 1 and idade < 5:
+        return "1-4a"
+    if idade >= 5 and idade < 15:
+        return "5-14a"
+    if idade >= 15 and idade < 25:
+        return "15-24a"
+    if idade >= 25 and idade < 35:
+        return "25-34a"
+    if idade >= 25 and idade < 45:
+        return "35-44a"
+    if idade >= 45 and idade < 55:
+        return "45-54a"
+    if idade >= 55 and idade < 65:
+        return "55-64a"
+    if idade >= 65:
+        return "65e+a"
+    else: None | def_idade_pub
+def_idade_anos | Criar variável de faixa etária utilizando a seguinte função
+def process(row):
+    idade = int(row["def_idade_anos"])
+    
+    if idade < 1:
+        return "<1a"
+    if idade >= 1 and idade < 5:
+        return "1-4a"
+    if idade >= 5 and idade < 10:
+        return "5-9a"
+    if idade >= 10 and idade < 15:
+        return "10-14a"
+    if idade >= 15 and idade < 20:
+        return "15-19a"
+    if idade >= 20 and idade < 25:
+        return "20-24a"
+    if idade >= 25 and idade < 30:
+        return "25-29a"
+    if idade >= 30 and idade < 35:
+        return "30-34a"
+    if idade >= 35 and idade < 40:
+        return "35-39a"
+    if idade >= 40 and idade < 45:
+        return "40-44a"
+    if idade >= 45 and idade < 50:
+        return "45-49a"
+    if idade >= 50 and idade < 55:
+        return "50-54a"
+    if idade >= 55 and idade < 60:
+        return "55-59a"
+    if idade >= 60 and idade < 65:
+        return "60-64a"
+    if idade >= 65 and idade < 70:
+        return "65-69a"
+    if idade >= 70 and idade < 75:
+        return "70-74a"
+    if idade >= 75 and idade < 80:
+        return "75-79a"
+    if idade >= 80:
+        return "80e+a"
+    else: None | def_idade_18
 
 #### 6: Enriquecendo os dados relacionados a coordenadas:
 
