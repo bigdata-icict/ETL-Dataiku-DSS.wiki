@@ -9,7 +9,6 @@ __Extract__:
 
 __Transform__:
   - Tratar o conjunto de dados adquirido de maneira a:
-    - Eliminar valores inválidos;
     - Decodificar e enriquecer os dados de acordo com <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/dict_CNES.csv" target="_blank">dicionário de dados do CNES</a>;
     - Enriquecer os dados relacionados a município;
     - Enriquecer os dados relacionados a UF;
@@ -215,22 +214,7 @@ A transformação/preparação dos dados foi feita utilizando-se funcionalidades
 
 Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas com nomes em maiúsculo representam dados originais advindos do DATASUS e colunas com nomes em minúsculo representam dados resultantes de tratamento:
 
-
-#### 1: Eliminando valores inválidos:
-
-Coluna | Valores aceitos | Valores inválidos são substituídos por
------------- | ------------- | -------------
-PF_PJ | [1,3] | []
-NIV_DEP | [1,3] | []
-ORGEXPED | [1,2] | []
-AV_ACRED | [1,2] | []
-AV_PNASS | [1,2] | []
-REGSAUDE | conjunto de caracteres reconhecidos | []
-MICR_REG | conjunto de caracteres reconhecidos | []
-DISTRSAN | conjunto de caracteres reconhecidos | []
-DISTRADM | conjunto de caracteres reconhecidos | []
-
-#### 2: Decodificando e enriquecendo os dados:
+#### 1: Decodificando e enriquecendo os dados:
 
 Coluna | Códigos | Coluna resultante
 ------------ | ------------- | -------------
@@ -288,7 +272,7 @@ Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
 TP_UNID | Fazer junção ("left join") com base na coluna 'TIPO DE ESTABELECIMENTO' na planilha 'TIPOS DE ESTABELECIMENTO' e extração da coluna 'DESCRIÇÃO' | def_tp_unid
 
-#### 3: Enriquecendo os dados relacionados a município:
+#### 2: Enriquecendo os dados relacionados a município:
 
 O enriquecimento dos dados do CNES relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
 
@@ -300,7 +284,7 @@ CODUFMUN | Truncar para um máximo de 6 caracteres | cod_mun
 cod_mun | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'municipios' | ["mun_MUNCOD", "mun_MUNNOME", "mun_MUNNOMEX", "mun_AMAZONIA", "mun_FRONTEIRA", "mun_CAPITAL", "mun_UFCOD", "mun_MSAUDCOD", "mun_RSAUDCOD", "mun_CSAUDCOD", "mun_LATITUDE", "mun_LONGITUDE", "mun_ALTITUDE", "mun_AREA", "mun_codigo_adotado"]
 cod_mun e mun_MUNCOD | Remoção de colunas desnecessárias | []
 
-#### 4: Enriquecendo os dados relacionados a UF:
+#### 3: Enriquecendo os dados relacionados a UF:
 
 O enriquecimento dos dados do CNES relacionados a UF foram baseados nos dados disponíveis no seguinte arquivo:
 
@@ -311,7 +295,7 @@ Coluna base | Operação | Colunas resultantes
 mun_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["uf_SIGLA_UF", "uf_CODIGO_UF", "uf_NOME_UF"]
 mun_UFCOD | Remoção de coluna desnecessária | []
 
-#### 5: Enriquecendo os dados relacionados a data:
+#### 4: Enriquecendo os dados relacionados a data:
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
@@ -319,7 +303,7 @@ COMPETEN | Extrair ano (se 2005 <= ano <= ano_atual) | ano_competen
 COMPETEN | Extrair mês | mes_competen
 ano_competen e mes_competen | Concatenar ano e mês de competência | def_competen
 
-#### 6: Enriquecendo os dados relacionados a coordenadas:
+#### 5: Enriquecendo os dados relacionados a coordenadas:
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
