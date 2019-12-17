@@ -16,7 +16,8 @@ __Transform__:
     - Enriquecer os dados relacionados a UF;
     - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde (<a href="http://www.datasus.gov.br/cid10/V2008/cid10.htm" target="_blank">CID10</a>);
     - Enriquecer os dados relacionados a data e idade;
-    - Enriquecer os dados relacionados a coordenadas.
+    - Enriquecer os dados relacionados a coordenadas;
+    - Enriquecer os dados relacionados a partos prematuros.
 
 __Load__:
   - Indexar dados tratados do SINASC em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura do <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no Laboratório Nacional de Computação Científica (<a href="http://www.lncc.br" target="_blank">LNCC</a>);
