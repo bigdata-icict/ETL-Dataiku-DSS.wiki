@@ -1,1 +1,345 @@
-Página SIH
+## Fluxo ETL: SIH
+
+
+A documentação a seguir apresenta o processo <a href="https://pt.wikipedia.org/wiki/Extract,_transform,_load" target="_blank">ETL (extract, transform, load)</a> aplicado aos dados do Cadastro Nacional de Estabelecimentos de Saúde (<a href="http://datasus.saude.gov.br/sistemas-e-aplicativos/cadastros-nacionais/cnes" target="_blank">CNES</a>) do DATASUS para indexação na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">Plataforma de Ciência de Dados aplicada à Saúde (PCDaS)</a>. O processo ETL aplicado consiste basicamente em:
+
+__Extract__:
+  - Acessar o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a> e baixar os arquivos com extensão .dbc contendo os microdados do CNES para cada estado, para cada ano e para cada mês disponível/desejado;
+  - Converter os arquivos baixados para a extensão .dbf;
+  - Ler e unir os arquivos em um único conjunto de dados para posterior tratamento.
+
+__Transform__:
+  - Tratar o conjunto de dados adquirido de maneira a:
+    - Eliminar valores inválidos;
+    - Decodificar e enriquecer os dados de acordo com <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/dict_CNES.csv" target="_blank">dicionário de dados do CNES</a>;
+    - Enriquecer os dados relacionados a município;
+    - Enriquecer os dados relacionados a UF;
+    - Enriquecer os dados relacionados a Classificação Estatística Internacional de Doenças e Problemas Relacionados com a Saúde (<a href="http://www.datasus.gov.br/cid10/V2008/cid10.htm" target="_blank">CID10</a>);
+    - Enriquecer os dados relacionados a datas;
+    - Enriquecer os dados relacionados a coordenadas.
+
+__Load__:
+  - Indexar dados tratados do CNES em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura do <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no Laboratório Nacional de Computação Científica (<a href="http://www.lncc.br" target="_blank">LNCC</a>);
+  - Coletar log de indexação.
+
+A implementação de todo o fluxo ETL descrito foi feita no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. __Este processo ETL é reexecutado para cada ano e para cada mês selecionado disponível no servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a>__. Uma visão geral do fluxo ETL é apresentada no diagrama a seguir:
+
+<h4 align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fase Extract &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Transform &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fase Load<\h4>
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/ETL_CNES_divided.png" target="_blank">
+<p align="center">
+  <img width="700" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/ETL_CNES_divided.png">
+</p></a>
+
+Detalhes de código/dados da implementação do fluxo ETL são apresentados a seguir.
+
+---
+### Fase __Extract__:
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract.png" target="_blank">
+<p align="center">
+  <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract.png">
+</p></a>
+
+#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do CNES para cada estado, para cada ano e para cada mês disponível/desejado;
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_1.png" target="_blank">
+<p align="center">
+  <img width="200" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_1.png">
+</p></a>
+
+#####  Código R:
+
+######   Função para fazer download de arquivos .dbc do CNES a partir do FTP do Datasus:
+```r
+download.dbc <- function(ftp_path,
+                         dest_files_path = getwd(),
+                         estados = NULL, anos = NULL, meses = NULL){
+  require(RCurl)
+  require(tidyverse)
+  require(stringr)
+  
+  anos <- str_pad(as.numeric(anos)-2000, 2, pad = "0")
+  meses <- str_pad(meses, 2, pad = "0")
+  
+  url <- ftp_path
+  #userpwd <- "yourUser:yourPass"
+  #recupera o nome dos arquivos em ftp_path
+  filenames <- getURL(url, userpwd = NULL,
+                      ftp.use.epsv = FALSE,dirlistonly = TRUE)
+  filenames <- unlist(strsplit(filenames,"\n"))
+  filenames <- data.frame(filename=filenames)
+  filenames <- data.frame(lapply(filenames, as.character), stringsAsFactors=FALSE)
+  
+  #filtra os estados desejados se estes forem especificados
+  if(!is.null(estados)){
+    filenames <- filenames %>%
+      filter(str_detect(filename, paste(estados,sep="",collapse = '|')))
+  }
+  #filtra os anos e meses desejados se estes forem especificados
+  aamm <- as.vector(outer(anos, meses, paste, sep=""))
+  #filtra os anos e meses desejados se estes forem especificados
+  if(!is.null(aamm)){
+    filenames <- filenames %>%
+      filter(str_detect(filename, paste(aamm,sep="",collapse = '|')))
+  }
+  
+  #faz download dos arquivos selecionados e salva os arquivos em dest_files_path
+  for (filename in filenames$filename) {
+    download.file(paste(url, filename, sep = ""), paste(dest_files_path, "/", filename, sep = ""))
+  }
+  
+  #retorna um data.frame com os nomes e caminho dos arquivos
+  return(data.frame(file_name=filenames$filename,file_path=dest_files_path))
+}
+```
+######   Código para fazer download de arquivos .dbc do CNES a partir do FTP do Datasus:
+```r
+#============[INTERAÇÂO DSS]============
+library(dataiku)
+library(dplyr)
+#===========================================
+
+#Caminho para função "download.dbc"
+path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/download.dbc.r"
+
+#Caminho FTP Datasus
+ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/"
+
+#============[EDITAR]============
+#Local para salvamento dos arquivos .dbc
+path.data = "path_dbc_files"
+#================================
+
+#============[OPCIONAL]============
+#filtros de estado e/ou anos
+estados = NULL #outro exemplo: c("RJ")
+anos = 2018 #outro exemplo: 2000:2014
+meses = 12 #outro exemplo: 1:12
+#==================================
+
+#Carrega função "download.dbc"
+if(!exists("download.dbc", mode="function")) source(path.script)
+
+# Computa retorno da receita: nome dos arquivos .dbc baixados
+datasus_files_list <- download.dbc(ftp_path = ftp_path,
+                                   dest_files_path = path.data,
+                                   estados = estados,
+                                   anos = anos,
+                                   meses=meses)
+
+#=============[INTERAÇÂO DSS]=============== -> Alternativa: salvar data.frame em arquivo .csv 
+# Retornando resultados para dataset do DSS
+dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
+#===========================================
+```
+#####  Retorno (exemplo):
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_datasus.png" target="_blank">
+<p align="center">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_datasus.png">
+</p></a>
+
+#### 2: Convertendo os arquivos baixados para a extensão .dbf e então lendo e unindo os arquivos em um único conjunto de dados no DSS para posterior tratamento.
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_2.png" target="_blank">
+<p align="center">
+  <img width="320" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_2.png">
+</p></a>
+
+#####  Código R:
+
+######   Função para converter, ler e unir os arquivos de dados do CNES:
+```r
+load.dbc <- function(files){
+  require(read.dbc)
+  
+  df_from_DBC = data.frame()
+  
+  for(f in files){
+    bind_rows( df_from_DBC, read.dbc(f) ) -> df_from_DBC
+  }
+  
+  return(df_from_DBC)
+}
+```
+######   Código para converter, ler e unir arquivos de dados do CNES e escrever conjunto de dados resultantes no DSS:
+```r
+#============[INTERAÇÂO DSS]============
+library(dataiku)
+library(dplyr)
+#===========================================
+
+#Instala o pacote "read.dbc"
+#install.packages("read.dbc") 
+
+#Caminho para função "load.dbc"
+path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/load.dbc.r"
+
+#Carrega função "load.dbc"
+if(!exists("load.dbc", mode="function")) source(path.script)
+
+#============[INTERAÇÂO DSS]============  -> Alternativa: leitura de data.frame a partir de arquivo .csv
+#Acessa lista de arquivos baixados para posterior conversão e leitura 
+datasus_files_list <- dkuReadDataset("datasus")
+#===========================================
+
+#Concatena caminhos e nomes dos arquivos
+datasus_files_list <- paste(datasus_files_list$file_path,datasus_files_list$file_name,sep="")
+
+# Computa retorno da receita: dados do CNES advindos de todos os arquivos .dbc baixados
+df_from_DBC <- load.dbc(datasus_files_list)
+
+#============[INTERAÇÂO DSS]============ -> Alternativa: salvar data.frame em arquivo .csv
+# Retornando resultados para dataset do DSS
+dkuWriteDataset(df_from_DBC, "DATA",schema = TRUE)
+#===========================================
+```
+#####  Retorno (exemplo):
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA.png" target="_blank">
+<p align="center">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA.png">
+</p></a>
+
+---
+### Fase __Transform__:
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/transform.png" target="_blank">
+<p align="center">
+  <img width="300" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/transform.png">
+</p></a>
+
+A transformação/preparação dos dados foi feita utilizando-se funcionalidades (processors) disponíveis no ambiente da ferramenta <a href="https://www.dataiku.com/dss/features/connectivity/" target="_blank">Dataiku Data Science Studio (DSS)</a>. A receita ("recipe") utilizada está disponível para download/visualização através dos arquivos json:
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/prepare_DATA.json" target="_blank">prepare_DATA.json</a> e <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/prepare_DATA.shaker" target="_blank">prepare_DATA.shaker</a>
+
+Alguns detalhes do tratamento dos dados são apresentados a seguir, onde colunas com nomes em maiúsculo representam dados originais advindos do DATASUS e colunas com nomes em minúsculo representam dados resultantes de tratamento:
+
+
+#### 1: Eliminando valores inválidos:
+
+Coluna | Valores aceitos | Valores inválidos são substituídos por
+------------ | ------------- | -------------
+PF_PJ | [1,3] | []
+NIV_DEP | [1,3] | []
+ORGEXPED | [1,2] | []
+AV_ACRED | [1,2] | []
+AV_PNASS | [1,2] | []
+REGSAUDE | conjunto de caracteres reconhecidos | []
+MICR_REG | conjunto de caracteres reconhecidos | []
+DISTRSAN | conjunto de caracteres reconhecidos | []
+DISTRADM | conjunto de caracteres reconhecidos | []
+
+#### 2: Decodificando e enriquecendo os dados:
+
+Coluna | Códigos | Coluna resultante
+------------ | ------------- | -------------
+CLASAVAL | {1:"ACREDITADO NO NÍV.1", 2:"ACREDITADO NO NÍV.2", 3:"ACREDITADO NO NÍV.3", 0:"NÃO ATENDEU AOS PADRÕES MÍNIMOS", 9:"Nível Avaliação não informado"} | def_clasaval
+TP_PREST | {30:"PUBLICO FEDERAL", 40:"PUBLICO ESTADUAL", 50:"PUBLICO MUNICIPAL", 61:"FILANTROPICO COM CNAS VALIDO", 80:"SINDICATO", 20:"PRIVADO COM FINS LUCRATIVOS", 22:"PRIVADO OPTANTE PELO SIMPLES", 60:"PRIVADO SEM FINS LUCRATIVOS", 99:"TIPO DE PRESTADOR NÃO INFORMADO"} | def_tp_prest
+NIV_HIER | {01:"NH 1-PAB-PABA", 02:"NH 2-Média M1", 03:"NH 3-Média M2 e M3", 04:"NH 4-AltaComplex.Ambul.", 05:"NH 5-Baixa M1 e M2", 06:"NH 6-Média M2 e M3", 07:"NH 7-Média M3", 08:"NH 8-AltaCompl.Hos/Amb.", 00:"NH não informado", 99:"NH não informado"} | def_niv_hier
+CLIENTEL | {01:"Atendimento de demanda espontânea", 02:"Atendimento de demanda referenciada", 03:"Atendimento de demanda espontânea e referenciada", 00:"Fluxo de Clientela não exigido", 99:"Fluxo de Clientela não informado"} | def_clientel
+NATUREZA | {01:"Administração Direta da Saúde (MS, SES, e SMS)", 02:"Adm Direta outros orgãos (MEX, MEx, Marinha,...)", 03:"Adm Indireta - Autarquias", 04:"Adm Indireta - Fundação Pública", 05:"Adm Indireta - Empresa Pública", 06:"Adm Indireta - Organização Social Pública", 07:"Empresa Privada", 08:"Fundação Privada", 09:"Cooperativa", 10:"Serviço Social Autônomo", 11:"Entidade Beneficente SEM fins lucrativos", 12:"Economia MIsta", 13:"Sindicato", 00:"Natureza inexistente", 0:"Natureza inexistente", 99:"Natureza não informada"} | def_natureza
+RETENCAO | {10:"Estabelecimento PUBLICO", 11:"Estabelecimento FILANTROPICO", 12:"Estabelecimento SEM FINS LUCRATIVOS", 13:"Estabelecimento PRIVADO LUCRATIVA SIMPLES", 14:"Estabelecimento PRIVADO LUCRATIVA", 15:"Estabelecimento SINDICAL", 16:"Estabelecimento PESSOA FISICA", 00:"Retenção estab. não  informada", 99:"Retenção estab. não  informada"} | def_retencao
+COD_IR | {10:"Estabelecimento PUBLICO", 11:"Estabelecimento FILANTROPICO", 12:"Estabelecimento SEM FINS LUCRATIVOS", 13:"Estabelecimento PRIVADO LUCRATIVA SIMPLES", 14:"Estabelecimento PRIVADO LUCRATIVA", 15:"Estabelecimento SINDICAL", 16:"Estabelecimento PESSOA FISICA", 19:"Estabelecimento Ret.Manten.código 19", IR:"Estabelecimento Ret.Manten.código IR", 00:"Retenção de tributos da mantenedora não informada", 99:"Retenção de tributos da mantenedora não informada"} | def_cod_ir
+ATIVIDAD | {01:"Unidade Universitária", 02:"Unidade Escola Superior Isolada", 03:"Unidade Auxiliar de Ensino", 04:"Unidade SEM atividade de Ensino", 05:"Hospital de Ensino", 99:"Atividade Ensino não informada"} | def_atividad
+ESFERA_A | {01:"FEDERAL", 02:"ESTADUAL", 03:"MUNICIPAL", 04:"PRIVADA", 99:"Esfera não informada
+"} | def_esfera_a
+TPGESTAO | {D:"DUPLA", E:"ESTADUAL", M:"MUNICIPAL", S:"SEM GESTÃO", Z:"SEM GESTÃO", -Z:"NÃO INFORMADO"} | def_tpgestao
+TURNO_AT | {01:"ATENDIMENTO SOMENTE PELA MANHA", 02:"ATENDIMENTO SOMENTE A TARDE", 03:"ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE", 04:"ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE", 05:"ATENDIMENTO COM TURNOS INTERMITENTES", 06:"ATENDIMENTO CONTINUO DE 24 HORAS/DIA (PLANTAO: INCLUI SABADOS DOMINGOS E FERIADOS)", 07:"ATENDIMENTO SOMENTE A NOITE"} | def_turno_at
+PF_PJ | {1:"Física", 3:"Jurídica"} | def_pf_pj
+NIV_DEP | {1:"Individual", 3:"Mantida"} | def_niv_dep
+ORGEXPED | {1:"SES", 2:"SMS"} | def_orgexped
+AV_ACRED | {1:"Sim", 2:"Não"} | def_av_acred
+AV_PNASS | {1:"Sim", 2:"Não"} | def_av_pnass
+
+##### Enriquecendo os dados relacionados ao tipo de unidade de saúde:
+
+O enriquecimento dos dados do CNES relacionados ao tipo de unidade de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "TIPOS DE ESTABELECIMENTO"):
+
+<a href="ftp://ftp.datasus.gov.br/cnes/Download/SCNES_DOMINIOS.ZIP" target="_blank">Tabelas de Domínio - CNES</a>
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+TP_UNID | Fazer junção ("left join") com base na coluna 'TIPO DE ESTABELECIMENTO' na planilha 'TIPOS DE ESTABELECIMENTO' e extração da coluna 'DESCRIÇÃO' | def_tp_unid
+
+#### 3: Enriquecendo os dados relacionados a município:
+
+O enriquecimento dos dados do CNES relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
+
+<a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.xls" target="_blank">Dados - Município</a>
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+CODUFMUN | Truncar para um máximo de 6 caracteres | cod_mun
+cod_mun | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'municipios' | ["mun_MUNCOD", "mun_MUNNOME", "mun_MUNNOMEX", "mun_AMAZONIA", "mun_FRONTEIRA", "mun_CAPITAL", "mun_UFCOD", "mun_MSAUDCOD", "mun_RSAUDCOD", "mun_CSAUDCOD", "mun_LATITUDE", "mun_LONGITUDE", "mun_ALTITUDE", "mun_AREA", "mun_codigo_adotado"]
+cod_mun e mun_MUNCOD | Remoção de colunas desnecessárias | []
+
+#### 4: Enriquecendo os dados relacionados a UF:
+
+O enriquecimento dos dados do CNES relacionados a UF foram baseados nos dados disponíveis no seguinte arquivo:
+
+<a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF" target="_blank">Dados - UF</a>
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+mun_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["uf_SIGLA_UF", "uf_CODIGO_UF", "uf_NOME_UF"]
+mun_UFCOD | Remoção de coluna desnecessária | []
+
+#### 5: Enriquecendo os dados relacionados a data:
+
+Coluna base | Operação | Coluna resultante
+------------ | ------------- | -------------
+COMPETEN | Extrair ano (se 2005 <= ano <= ano_atual) | ano_competen
+COMPETEN | Extrair mês | mes_competen
+ano_competen e mes_competen | Concatenar ano e mês de competência | def_competen
+
+#### 6: Enriquecendo os dados relacionados a coordenadas:
+
+Coluna base | Operação | Coluna resultante
+------------ | ------------- | -------------
+mun_LATITUDE e mun_LONGITUDE | Concatenar coordenadas | mun_coordenadas
+
+#### Retorno da fase de tratamento (exemplo):
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA_prep.png" target="_blank">
+<p align="center">
+  <img width="1000" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_DATA_prep.png">
+</p></a>
+
+---
+### Fase __Load__:
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/load.png" target="_blank">
+<p align="center">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/load.png">
+</p></a>
+
+#### 1: Indexando dados tratados do CNES em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
+
+Uma vez finalizada a trasformação/preparação dos dados, estes são indexados em um servidor de banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura da <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no <a href="http://www.lncc.br" target="_blank">LNCC</a>.
+
+#####  Código Python:
+
+######   O código utilizado para indexação está disponível em formato Jupyter Notebook: <a href="https://nbviewer.jupyter.org/github/bigdata-icict/ETL-Dataiku-DSS/blob/master/CNES/CNES_Elasticsearch.ipynb" target="_blank">Notebook Python</a>
+
+#####  Retorno - log de indexação (exemplo):
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_bulk.png" target="_blank">
+<p align="center">
+  <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/preview_bulk.png">
+</p></a>
+
+---
+###  Dados e dicionário de variáveis - CNES:
+
+O download e a prévia do conjunto de dados resultante de todo o tratamento realizado e indexado no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> estão disponíveis na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>, assim como o dicionário de variáveis:
+
+<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/cadastro-nacional-de-estabelecimentos-de-saude-cnes/resource/7bcf4f68-f2e9-4e06-87b5-229358702efc" target="_blank">Dados e dicionário de variáveis - CNES</a> 
+
+---
+### Dashboards Kibana:
+
+Os dados CNES indexados no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> possibilitam o desenvovimento de dashboards <a href="https://www.elastic.co/products/kibana" target="_blank">Kibana</a> para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>:
+
+[Galeria Visual - CNES](https://bigdata-metadados.icict.fiocruz.br/dataset/cadastro-nacional-de-estabelecimentos-de-saude-cnes/resource/302eae62-b8ff-4f64-9d1b-d7d72b71a4cd)
