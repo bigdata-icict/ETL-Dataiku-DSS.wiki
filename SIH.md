@@ -344,15 +344,16 @@ dt_saida | Extração do ano da saída | ano_saida
 dt_saida | Extração do dia da semana da saída | dia_semana_saida
 
 IDADE | Criar variável de idade em anos, considerando a variável “COD_IDADE”, utilizando a seguinte função
+```r
 def process(row):
 idade = int(row["IDADE"])
     cod_idade = int(row["COD_IDADE"])
     
     if cod_idade < 4: # Idade em mêses ou dias
         return 0
-    return idade	def_idade_anos
-def_idade_anos	Validação da idade utilizando a seguinte função
-
+    return idade
+``` | def_idade_anos
+def_idade_anos | Validação da idade utilizando a seguinte função
 def process(row):
     idade = row["IDADE"]
     unidade_idade = row["COD_IDADE"]
