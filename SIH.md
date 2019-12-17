@@ -343,8 +343,7 @@ dt_inter | Extração do dia da semana da internação | dia_semana_internacao
 dt_saida | Extração do ano da saída | ano_saida
 dt_saida | Extração do dia da semana da saída | dia_semana_saida
 
-IDADE | Criar variável de idade em anos, considerando a variável “COD_IDADE”, utilizando a seguinte função
-```r
+IDADE | Criar variável de idade em anos, considerando a variável “COD_IDADE”, utilizando a seguinte função ```
 def process(row):
 idade = int(row["IDADE"])
     cod_idade = int(row["COD_IDADE"])
