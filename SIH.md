@@ -272,7 +272,7 @@ Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
 TP_UNID | Fazer junção ("left join") com base na coluna 'TIPO DE ESTABELECIMENTO' na planilha 'TIPOS DE ESTABELECIMENTO' e extração da coluna 'DESCRIÇÃO' | def_tp_unid
 
-#### 2: Enriquecendo os dados relacionados a município:
+#### 2: Enriquecendo os dados relacionados a município (residência e internação):
 
 O enriquecimento dos dados do CNES relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
 
@@ -280,11 +280,12 @@ O enriquecimento dos dados do CNES relacionados a município foram baseados nos 
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
-CODUFMUN | Truncar para um máximo de 6 caracteres | cod_mun
-cod_mun | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'municipios' | ["mun_MUNCOD", "mun_MUNNOME", "mun_MUNNOMEX", "mun_AMAZONIA", "mun_FRONTEIRA", "mun_CAPITAL", "mun_UFCOD", "mun_MSAUDCOD", "mun_RSAUDCOD", "mun_CSAUDCOD", "mun_LATITUDE", "mun_LONGITUDE", "mun_ALTITUDE", "mun_AREA", "mun_codigo_adotado"]
-cod_mun e mun_MUNCOD | Remoção de colunas desnecessárias | []
+CODMUNRES | Truncar para um máximo de 6 caracteres | cod_mun_res
+cod_mun_res | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'municipios' | ["res_MUNCOD", "res_MUNNOME", "res_MUNNOMEX", "res_AMAZONIA", "res_FRONTEIRA", "res_CAPITAL", "res_UFCOD", "res_MSAUDCOD", "res_RSAUDCOD", "res_CSAUDCOD", "res_LATITUDE", "res_LONGITUDE", "res_ALTITUDE", "res_AREA", "res_codigo_adotado"]
+CODMUNOCOR | Truncar para um máximo de 6 caracteres | cod_mun_ocor
+cod_mun_ocor | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'municipios' | ["ocor_MUNCOD", "ocor_MUNNOME", "ocor_MUNNOMEX", "ocor_AMAZONIA", "ocor_FRONTEIRA", "ocor_CAPITAL", "ocor_UFCOD", "ocor_MSAUDCOD", "ocor_RSAUDCOD", "ocor_CSAUDCOD", "ocor_LATITUDE", "ocor_LONGITUDE", "ocor_ALTITUDE", "ocor_AREA", "ocor_codigo_adotado"]
 
-#### 3: Enriquecendo os dados relacionados a UF:
+#### 3: Enriquecendo os dados relacionados a UF (residência e internação):
 
 O enriquecimento dos dados do CNES relacionados a UF foram baseados nos dados disponíveis no seguinte arquivo:
 
@@ -292,8 +293,8 @@ O enriquecimento dos dados do CNES relacionados a UF foram baseados nos dados di
 
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
-mun_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["uf_SIGLA_UF", "uf_CODIGO_UF", "uf_NOME_UF"]
-mun_UFCOD | Remoção de coluna desnecessária | []
+res_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["res_SIGLA_UF", "res_CODIGO_UF", "res_NOME_UF"]
+ocor_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["ocor_SIGLA_UF", "ocor_CODIGO_UF", "ocor_NOME_UF"]
 
 #### 4: Enriquecendo os dados relacionados a CID 10:
 
@@ -347,11 +348,12 @@ def_idade_anos | Criar variável de faixa etária utilizando o seguinte critéri
 def_idade_anos | Criar variável de faixa etária utilizando o seguinte critério {'<1a': idade < 1; '1-4a': idade >= 1 e idade < 5; '5-14a': idade >= 5 e idade < 15; '15-24a': idade >= 15 and idade < 25; '25-34a': idade >= 25 and idade < 35; '35-44a': idade >= 35 and idade < 45; '45-54a': idade >= 45 and idade < 55; '55-64a': idade >= 55 and idade < 65; '65e+a': idade >= 65} | def_idade_pub
 def_idade_anos | Criar variável de faixa etária utilizando o seguinte critério {'<1a': idade < 1; '1-4a': idade >= 1 e idade < 5; '5-9a': idade >= 5 e idade < 10; '10-14a': idade >= 10 and idade < 15; '15-19a': idade >= 15 and idade < 20; '20-24a': idade >= 20 and idade < 25; '25-29a': idade >= 25 and idade < 30; '30-34a': idade >= 30 and idade < 35; '35-39a': idade >= 35 and idade < 40; '40-44a': idade >= 40 and idade < 45; '45-49a': idade >= 45 and idade < 50; '50-54a': idade >= 50 and idade < 55; '55-59a': idade >= 55 and idade < 60; '60-64a': idade >= 60 and idade < 65; '65-69a': idade >= 65 and idade < 70; '70-74a': idade >= 70 and idade < 75; '75-79a': idade >= 75 and idade < 80; '80e+a': idade >= 80} | def_idade_18
 
-#### 6: Enriquecendo os dados relacionados a coordenadas:
+#### 6: Enriquecendo os dados relacionados a coordenadas (residência e internação):
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
-mun_LATITUDE e mun_LONGITUDE | Concatenar coordenadas | mun_coordenadas
+res_LATITUDE e res_LONGITUDE | Concatenar coordenadas | res_coordenadas
+ocor_LATITUDE e ocor_LONGITUDE | Concatenar coordenadas | ocor_coordenadas
 
 #### Retorno da fase de tratamento (exemplo):
 
