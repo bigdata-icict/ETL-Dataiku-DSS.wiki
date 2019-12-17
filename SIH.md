@@ -39,7 +39,7 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
   <img width="450" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract.png">
 </p></a>
 
-#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do CNES para cada estado, para cada ano e para cada mês disponível/desejado;
+#### 1: Acessando o servidor <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/" target="_blank">FTP do DATASUS</a> e baixando os arquivos com extensão .dbc contendo os dados do CNES para cada estado, para cada ano e para cada mês disponível/desejado;
 
 <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/extract_1.png" target="_blank">
 <p align="center">
@@ -48,7 +48,7 @@ Detalhes de código/dados da implementação do fluxo ETL são apresentados a se
 
 #####  Código R:
 
-######   Função para fazer download de arquivos .dbc do CNES a partir do FTP do Datasus:
+######   Função para fazer download de arquivos .dbc do SIHSUS a partir do FTP do Datasus:
 ```r
 download.dbc <- function(ftp_path,
                          dest_files_path = getwd(),
@@ -91,7 +91,7 @@ download.dbc <- function(ftp_path,
   return(data.frame(file_name=filenames$filename,file_path=dest_files_path))
 }
 ```
-######   Código para fazer download de arquivos .dbc do CNES a partir do FTP do Datasus:
+######   Código para fazer download de arquivos .dbc do SIHSUS a partir do FTP do Datasus:
 ```r
 #============[INTERAÇÂO DSS]============
 library(dataiku)
@@ -102,7 +102,7 @@ library(dplyr)
 path.script = "https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/download.dbc.r"
 
 #Caminho FTP Datasus
-ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/"
+ftp_path = "ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/"
 
 #============[EDITAR]============
 #Local para salvamento dos arquivos .dbc
@@ -147,7 +147,7 @@ dkuWriteDataset(datasus_files_list,"datasus",schema = TRUE)
 
 #####  Código R:
 
-######   Função para converter, ler e unir os arquivos de dados do CNES:
+######   Função para converter, ler e unir os arquivos de dados do SIHSUS:
 ```r
 load.dbc <- function(files){
   require(read.dbc)
@@ -161,7 +161,7 @@ load.dbc <- function(files){
   return(df_from_DBC)
 }
 ```
-######   Código para converter, ler e unir arquivos de dados do CNES e escrever conjunto de dados resultantes no DSS:
+######   Código para converter, ler e unir arquivos de dados do SIHSUS e escrever conjunto de dados resultantes no DSS:
 ```r
 #============[INTERAÇÂO DSS]============
 library(dataiku)
@@ -185,7 +185,7 @@ datasus_files_list <- dkuReadDataset("datasus")
 #Concatena caminhos e nomes dos arquivos
 datasus_files_list <- paste(datasus_files_list$file_path,datasus_files_list$file_name,sep="")
 
-# Computa retorno da receita: dados do CNES advindos de todos os arquivos .dbc baixados
+# Computa retorno da receita: dados do SIHSUS advindos de todos os arquivos .dbc baixados
 df_from_DBC <- load.dbc(datasus_files_list)
 
 #============[INTERAÇÂO DSS]============ -> Alternativa: salvar data.frame em arquivo .csv
@@ -264,7 +264,7 @@ TPDISEC9 | {1:"Pré-existente", 2:"Adquirido", 0:""} | def_tpdisec9
 
 ##### Enriquecendo os dados relacionados ao tipo de unidade de saúde:
 
-O enriquecimento dos dados do CNES relacionados ao tipo de unidade de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "TIPOS DE ESTABELECIMENTO"):
+O enriquecimento dos dados do SIHSUS relacionados ao tipo de unidade de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "TIPOS DE ESTABELECIMENTO"):
 
 <a href="ftp://ftp.datasus.gov.br/cnes/Download/SCNES_DOMINIOS.ZIP" target="_blank">Tabelas de Domínio - CNES</a>
 
@@ -274,7 +274,7 @@ TP_UNID | Fazer junção ("left join") com base na coluna 'TIPO DE ESTABELECIMEN
 
 #### 2: Enriquecendo os dados relacionados a município (residência e internação):
 
-O enriquecimento dos dados do CNES relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
+O enriquecimento dos dados do SIHSUS relacionados a município foram baseados nos dados disponíveis no seguinte arquivo:
 
 <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.xls" target="_blank">Dados - Município</a>
 
@@ -287,7 +287,7 @@ cod_mun_ocor | Fazer junção ("left join") com base na coluna 'MUNCOD' em 'muni
 
 #### 3: Enriquecendo os dados relacionados a UF (residência e internação):
 
-O enriquecimento dos dados do CNES relacionados a UF foram baseados nos dados disponíveis no seguinte arquivo:
+O enriquecimento dos dados do SIHSUS relacionados a UF foram baseados nos dados disponíveis no seguinte arquivo:
 
 <a href="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF" target="_blank">Dados - UF</a>
 
@@ -370,7 +370,7 @@ ocor_LATITUDE e ocor_LONGITUDE | Concatenar coordenadas | ocor_coordenadas
   <img width="400" src="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/CNES/load.png">
 </p></a>
 
-#### 1: Indexando dados tratados do CNES em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
+#### 1: Indexando dados tratados do SIHSUS em banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a>:
 
 Uma vez finalizada a trasformação/preparação dos dados, estes são indexados em um servidor de banco de dados NoSQL <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> localizado em infraestrutura da <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a> no <a href="http://www.lncc.br" target="_blank">LNCC</a>.
 
@@ -386,15 +386,15 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 </p></a>
 
 ---
-###  Dados e dicionário de variáveis - CNES:
+###  Dados e dicionário de variáveis - SIHSUS:
 
 O download e a prévia do conjunto de dados resultante de todo o tratamento realizado e indexado no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> estão disponíveis na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>, assim como o dicionário de variáveis:
 
-<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/cadastro-nacional-de-estabelecimentos-de-saude-cnes/resource/7bcf4f68-f2e9-4e06-87b5-229358702efc" target="_blank">Dados e dicionário de variáveis - CNES</a> 
+<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/" target="_blank">Dados e dicionário de variáveis - SIHSUS</a> 
 
 ---
 ### Dashboards Kibana:
 
-Os dados CNES indexados no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> possibilitam o desenvovimento de dashboards <a href="https://www.elastic.co/products/kibana" target="_blank">Kibana</a> para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>:
+Os dados SIHSUS indexados no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> possibilitam o desenvovimento de dashboards <a href="https://www.elastic.co/products/kibana" target="_blank">Kibana</a> para a visualização simples, rápida e dinâmica de grandes quantidades de dados. Os dashboards desenvolvidos estão disponíveis para visualização na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>:
 
-[Galeria Visual - CNES](https://bigdata-metadados.icict.fiocruz.br/dataset/cadastro-nacional-de-estabelecimentos-de-saude-cnes/resource/302eae62-b8ff-4f64-9d1b-d7d72b71a4cd)
+[Galeria Visual - SIHSUS](https://bigdata-metadados.icict.fiocruz.br/dataset/)
