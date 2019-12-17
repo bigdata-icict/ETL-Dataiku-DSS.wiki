@@ -295,7 +295,44 @@ Coluna base | Operação | Colunas resultantes
 mun_UFCOD | Fazer junção ("left join") com base na coluna 'CODIGO' em 'ufs' | ["uf_SIGLA_UF", "uf_CODIGO_UF", "uf_NOME_UF"]
 mun_UFCOD | Remoção de coluna desnecessária | []
 
-#### 4: Enriquecendo os dados relacionados a data:
+#### 4: Enriquecendo os dados relacionados a CID 10:
+
+O enriquecimento dos dados do SIHSUS relacionados a CID10 foram baseados nos dados disponíveis nos seguintes arquivos:
+
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_capitulos.csv" target="_blank">CID10 - Capítulos</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/cid10_tabela_grupos.csv" target="_blank">CID10 - Grupos</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-CATEGORIAS.CSV.utf8" target="_blank">CID10 - Categorias</a>, 
+<a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIM/CID-10-SUBCATEGORIAS.CSV.utf8" target="_blank">CID10 - Subcategorias</a>
+
+##### Enriquecendo os dados relacionados ao diagnóstico principal:
+
+O enriquecimento dos dados do SIHSUS relacionados a diagnóstico principal foi realizado conforme abaixo.
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+DIAG_PRINC | Copia para nova variável | diag_princ
+diag_princ | Truncagem (truncate) de 3 caracteres | diag_princ
+diag_princ | Junção (left join) com base na coluna “diag_princ” na planilha “cid10_capitulos” e extração da coluna “value” | def_diag_princ_cap
+diag_princ | Junção (left join) com base na coluna “diag_princ” na planilha “cid10_grupos” e extração da coluna “value” | def_diag_princ_grupo
+diag_princ | Junção (left join) com base na coluna “diag_princ” na planilha “cid10_categorias” e extração da coluna “value” | def_diag_princ_cat
+diag_princ | Remoção (drop) da variável “diag_princ” | ---
+DIAG_PRINC | Junção (left join) com base na coluna “DIAG_PRINC” na planilha “cid10_subcategorias” e extração da coluna “value” | def_diag_princ_subcat
+
+##### Enriquecendo os dados relacionados ao primeiro diagnóstico secundário:
+
+O enriquecimento dos dados do SIHSUS relacionados ao primeiro diagnóstico secundário foi realizado conforme abaixo.
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+DIAGSEC1 | Copia para nova variável | diag_secun
+diag_secun | Truncagem (truncate) de 3 caracteres | diag_secun
+diag_secun | Junção (left join) com base na coluna “diag_secun” na planilha “cid10_capitulos” e extração da coluna “value” | def_secun1_princ_cap
+diag_secun | Junção (left join) com base na coluna “diag_secun” na planilha “cid10_grupos” e extração da coluna “value” | def_diag_secun1_grupo
+diag_secun | Junção (left join) com base na coluna “diag_secun” na planilha “cid10_categorias” e extração da coluna “value" | def_diag_secun1_cat
+diag_secun | Remoção (drop) da variável “diag_secun” | ---
+DIAGSEC1 | Junção (left join) com base na coluna “DIAGSEC1” na planilha “cid10_subcategorias” e extração da coluna “value” | def_diag_secun1_subcat
+
+#### 5: Enriquecendo os dados relacionados a data:
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
@@ -306,7 +343,7 @@ dt_inter | Extração do dia da semana da internação | dia_semana_internacao
 dt_saida | Extração do ano da saída | ano_saida
 dt_saida | Extração do dia da semana da saída | dia_semana_saida
 
-#### 5: Enriquecendo os dados relacionados a coordenadas:
+#### 6: Enriquecendo os dados relacionados a coordenadas:
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
