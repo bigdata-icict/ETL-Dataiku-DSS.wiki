@@ -305,6 +305,15 @@ Coluna base | Operação | Coluna resultante
 res_LATITUDE e res_LONGITUDE | Concatenar coordenadas | res_coordenadas
 nasc_LATITUDE e nasc_LONGITUDE | Concatenar coordenadas | nasc_coordenadas
 
+#### 8: Enriquecendo os dados relacionados a partos prematuros:
+
+Coluna base | Operação | Coluna resultante
+------------ | ------------- | -------------
+GESTACAO e PESO | Indicar a prematuridade do nascimento com os códigos 0: não há indícios de prematuridade; 1: há indício de prematuridade dado pela idade gestacional ('GESTACAO'<=4); 2: há indício de prematuridade dado pelo peso ao nascer ('PESO'<2500); 3: a idade gestacional e o peso ao nascer indicam prematuridade | parto_prematuro
+parto_prematuro | Definir parto de acordo com código {0:'Termo', 1:'Inconclusivo-IG', 2:'Inconclusivo-Peso', 3:'Prematuro'} | def_parto_prematuro
+
+
+
 #### Retorno da fase de tratamento (exemplo):
 
 <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/raw/master/SINASC/preview_DNRES_preparados.png" target="_blank">
