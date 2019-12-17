@@ -299,8 +299,8 @@ mun_UFCOD | Remoção de coluna desnecessária | []
 
 Coluna base | Operação | Coluna resultante
 ------------ | ------------- | -------------
-DT_INTER | Criação de variável de data de internação no formato “date”, utilizando a seguinte expressão if( isError ( asDate( strval("DT_INTER"), "yyyyMMdd")), null, asDate( strval("DT_INTER"), "yyyyMMdd")) | dt_inter
-DT_SAIDA | Criação de variável de data de saída no formato “date”, utilizando a seguinte expressão if( isError( asDate( strval("DT_SAIDA"), "yyyyMMdd")), null, asDate( strval("DT_SAIDA"), "yyyyMMdd")) | dt_saida
+DT_INTER | Criação de variável de data de internação com base no formato "yyyyMMdd" | dt_inter
+DT_SAIDA | Criação de variável de data de saída com base no formato "yyyyMMdd" | dt_saida
 dt_inter | Extração do ano da internação | ano_internacao
 dt_inter | Extração do dia da semana da internação | dia_semana_internacao
 dt_saida | Extração do ano da saída | ano_saida
