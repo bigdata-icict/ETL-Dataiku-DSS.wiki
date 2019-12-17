@@ -263,15 +263,157 @@ TPDISEC7 | {1:"Pré-existente", 2:"Adquirido", 0:""} | def_tpdisec7
 TPDISEC8 | {1:"Pré-existente", 2:"Adquirido", 0:""} | def_tpdisec8
 TPDISEC9 | {1:"Pré-existente", 2:"Adquirido", 0:""} | def_tpdisec9
 
-##### Enriquecendo os dados relacionados ao tipo de unidade de saúde #TODO:
+##### Enriquecimentos com base em tabelas auxiliares:
 
-O enriquecimento dos dados do SIHSUS relacionados ao tipo de unidade de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "TIPOS DE ESTABELECIMENTO"):
+Os enriquecimentos dos dados do SIHSUS descritos a seguir foram baseados em dados disponíveis em planilhas auxiliares:
 
 <a href="https://github.com/bigdata-icict/ETL-Dataiku-DSS/blob/master/SIH/bases_auxiliares.zip?raw=true" target="_blank">Tabelas Auxiliares - SIH</a>
 
+###### Enriquecendo os dados relacionados a região:
+
+O enriquecimento dos dados do SIHSUS relacionados a região foram baseados nos dados disponíveis no seguinte arquivo (planilha "REGUF"):
+
 Coluna base | Operação | Colunas resultantes
 ------------ | ------------- | -------------
-TP_UNID | Fazer junção ("left join") com base na coluna 'TIPO DE ESTABELECIMENTO' na planilha 'TIPOS DE ESTABELECIMENTO' e extração da coluna 'DESCRIÇÃO' | def_tp_unid
+MUNIC_MOV | Fazer junção ("left join") com base na coluna 'MUNIC_MOV' na planilha 'REGUF' e extração da coluna 'value' | def_regiao_int
+MUNIC_RES | Fazer junção ("left join") com base na coluna 'MUNIC_RES' na planilha 'REGUF' e extração da coluna 'value' | def_regiao_res
+
+###### Enriquecendo os dados relacionadas ao tipo da AIH:
+
+O enriquecimento dos dados do SIH relacionados ao tipo da AIH foram feitos deste modo.
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+N_AIH | Fazer truncagem (“truncate”) de 1 caractere e junção (“left join”) com a seguinte sequência: {1:”AIH normal”, 2: “APAC Normal”, 3: “AIH CNRAC”, 4: “APAC CNRAC”, 5: “AIH Campanha de Cirurgias Eletivas”} | def_identific
+
+
+###### Enriquecendo os dados relacionadas a região metropolitana:
+
+O enriquecimento dos dados do SIH relacionados a região metropolitana foram baseados nos dados disponíveis no seguinte arquivo (planilha "RMETRBR"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+MUNIC_MOV | Junção (“left join”) com base na coluna “MUNIC_MOV” na planilha “RMETRBR” e extração da coluna “value” | def_reg_metr_int
+MUNIC_RES | Junção (“left join”) com base na coluna “MUNIC_RES” na planilha “RMETRBR” e extração da coluna “value” | def_reg_metr_res
+
+###### Enriquecendo os dados relacionados a CIR:
+
+O enriquecimento dos dados do SIH relacionados a CIR foram baseados nos dados disponíveis no seguinte arquivo (planilha "CIRBR"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+MUNIC_MOV | Junção (“left join”) com base na coluna “MUNIC_MOV” na planilha “CIRBR” e extração da coluna “value” | def_cir_int
+MUNIC_RES | Junção (“left join”) com base na coluna “MUNIC_RES” na planilha “CIRBR” e extração da coluna “value” | def_cir_res
+
+###### Enriquecendo os dados relacionados a aglomerados:
+
+O enriquecimento dos dados do SIH relacionados a aglomerados foram baseados nos dados disponíveis no seguinte arquivo (planilha "AGLBR"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+MUNIC_MOV | Junção (“left join”) com base na coluna “MUNIC_MOV” na planilha “AGLBR” e extração da coluna “value” | def_aglr_int
+MUNIC_RES | Junção (“left join”) com base na coluna “MUNIC_RES” na planilha “AGLBR” e extração da coluna “value” | def_aglr_res
+
+###### Enriquecendo os dados relacionados a mesorregião:
+
+O enriquecimento dos dados do SIH relacionados a mesorregião foram baseados nos dados disponíveis no seguinte arquivo (planilha "MESOBR"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+MUNIC_MOV | Junção (“left join”) com base na coluna “MUNIC_MOV” na planilha “MESOBR” e extração da coluna “value” | def_meso_int
+MUNIC_RES | Junção (“left join”) com base na coluna “MUNIC_RES” na planilha “MESOBR” e extração da coluna “value” | def_meso_res
+
+###### Enriquecendo os dados relacionados a microrregião:
+
+O enriquecimento dos dados do SIH relacionados a microrregião foram baseados nos dados disponíveis no seguinte arquivo (planilha "MICROBR"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+MUNIC_MOV | Junção (“left join”) com base na coluna “MUNIC_MOV” na planilha “MICROBR” e extração da coluna “value” | def_micro_int
+MUNIC_RES | Junção (“left join”) com base na coluna “MUNIC_RES” na planilha “MICROBR” e extração da coluna “value” | def_micro_res
+
+###### Enriquecendo os dados relacionados a região de saúde:
+
+O enriquecimento dos dados do SIH relacionados a região de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "RSAUDBR"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+MUNIC_MOV | Junção (“left join”) com base na coluna “MUNIC_MOV” na planilha “RSAUDBR” e extração da coluna “value” | def_rsaud_int
+MUNIC_RES | Junção (“left join”) com base na coluna “MUNIC_RES” na planilha “RSAUDBR” e extração da coluna “value” | def_rsaud_res
+
+###### Enriquecendo os dados relacionados a centro de saúde:
+
+O enriquecimento dos dados do SIH relacionados a centro de saúde foram baseados nos dados disponíveis no seguinte arquivo (planilha "CSAUDBR"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+MUNIC_MOV | Junção (“left join”) com base na coluna “MUNIC_MOV” na planilha “CSAUDBR” e extração da coluna “value” | def_csaud_int
+MUNIC_RES | Junção (“left join”) com base na coluna “MUNIC_RES” na planilha “CSAUDBR” e extração da coluna “value” | def_csaud_res
+
+###### Enriquecendo os dados relacionados a esfera jurídica:
+
+O enriquecimento dos dados do SIH relacionados a esfera jurídica foram baseados nos dados disponíveis no seguinte arquivo (planilha "ESFERAJUR"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+NAT_JUR | Junção (“left join”) com base na coluna “NAT_JUR” na planilha “ESFERAJUR” e extração da coluna “value” | def_esferajur
+
+###### Enriquecendo os dados relacionados a etnia:
+
+O enriquecimento dos dados do SIH relacionados a etnia foram baseados nos dados disponíveis no seguinte arquivo (planilha "ETNIA"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+ETNIA | Junção (“left join”) com base na coluna “ETNIA” na planilha “ETNIA” e extração da coluna “value” | def_etnia
+def_etnia | Substituição dos valores “NÃO INFORMADO” por missing (NA) | def_etnia
+
+###### Enriquecendo os dados relacionados a nacionalidade:
+
+O enriquecimento dos dados do SIH relacionados a nacionalidade foram baseados nos dados disponíveis no seguinte arquivo (planilha "NACION3D"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+NACIONAL | Junção (“left join”) com base na coluna “NACIONAL” na planilha “NACION3D” e extração da coluna “value” | def_nacionalidade
+
+###### Enriquecendo os dados relacionados a CBO:
+
+O enriquecimento dos dados do SIH relacionados a CBO foram baseados nos dados disponíveis no seguinte arquivo (planilha "CBO"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+CBO | Junção (“left join”) com base na coluna “CBO” na planilha “CBO” e extração da coluna “value” | def_cbo
+
+###### Enriquecendo os dados relacionados a CNAE:
+
+O enriquecimento dos dados do SIH relacionados a CNAE foram baseados nos dados disponíveis no seguinte arquivo (planilha "CNAE"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+CNAER | Junção (“left join”) com base na coluna “CNAER” na planilha “CNAE” e extração da coluna “value” | def_cnae
+
+###### Enriquecendo os dados relacionados a leitos:
+
+O enriquecimento dos dados do SIH relacionados a leitos foram baseados nos dados disponíveis no seguinte arquivo (planilha "LEITOS"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+ESPEC | Junção (“left join”) com base na coluna “ESPEC” na planilha “LEITOS” e extração da coluna “value” | def_leitos
+
+###### Enriquecendo os dados relacionados a procedimento realizado:
+
+O enriquecimento dos dados do SIH relacionados a procedimento realizado foram baseados nos dados disponíveis no seguinte arquivo (planilha "TB_SIGTAB"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+PROC_REA | Junção (“left join”) com base na coluna “PROC_REA” na planilha “TB_SIGTAB” e extração da coluna “value” | def_procedimento_realizado
+
+###### Enriquecendo os dados relacionados a procedimento solicitado:
+
+O enriquecimento dos dados do SIH relacionados a procedimento solicitado foram baseados nos dados disponíveis no seguinte arquivo (planilha "TB_SIGTAB"):
+
+Coluna base | Operação | Colunas resultantes
+------------ | ------------- | -------------
+PROC_SOLIC | Junção (“left join”) com base na coluna “PROC_SOLIC” na planilha “TB_SIGTAB” e extração da coluna “value” | def_procedimento_solicitado
 
 #### 2: Enriquecendo os dados relacionados a município (residência e internação):
 
