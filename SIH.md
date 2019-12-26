@@ -533,7 +533,7 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 O download e a prévia do conjunto de dados resultante de todo o tratamento realizado e indexado no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> estão disponíveis na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>, assim como o dicionário de variáveis:
 
-<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-hospitalares-do-sus-sihsus/resource/e61f4906-34ca-4baa-8c69-897962e3be4d" target="_blank">Dados e dicionário de variáveis - SIHSUS</a> 
+<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-hospitalares-do-sus-sihsus/resource/ae85ac54-6734-43b8-a820-6129a854e1ff" target="_blank">Dados e dicionário de variáveis - SIHSUS</a> 
 
 ---
 ### Dashboards Kibana:
