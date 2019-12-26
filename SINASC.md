@@ -350,7 +350,7 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 O download e a prévia do conjunto de dados resultante de todo o tratamento realizado e indexado no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> estão disponíveis na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>, assim como o dicionário de variáveis:
 
-<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-nascidos-vivos-sinasc/resource/c1812580-933b-4402-ac83-4a1311b827bc" target="_blank">Dados e dicionário de variáveis - SINASC</a> 
+<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-nascidos-vivos-sinasc/resource/e76fe720-0855-481e-bbb9-18c1028d9501" target="_blank">Dados e dicionário de variáveis - SINASC</a> 
 
 ---
 ### Dashboards Kibana:
