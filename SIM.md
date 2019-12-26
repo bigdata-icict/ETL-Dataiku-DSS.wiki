@@ -361,7 +361,7 @@ Uma vez finalizada a trasformação/preparação dos dados, estes são indexados
 
 O download e a prévia do conjunto de dados resultante de todo o tratamento realizado e indexado no <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> estão disponíveis na <a href="https://bigdata.icict.fiocruz.br/" target="_blank">PCDaS</a>, assim como o dicionário de variáveis:
 
-<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-mortalidade-sim/resource/137051c9-7f8c-4980-9149-b84eba1ff927" target="_blank">Dados e dicionário de variáveis - SIM</a> 
+<a href="https://bigdata-metadados.icict.fiocruz.br/dataset/sistema-de-informacoes-de-mortalidade-sim/resource/d6285f2a-576b-4666-aa63-0b00f7dfeff6" target="_blank">Dados e dicionário de variáveis - SIM</a> 
 
 ---
 ### Dashboards Kibana:
